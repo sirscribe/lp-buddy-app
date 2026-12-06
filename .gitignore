@@ -23,3 +23,9 @@ gitleaks-report.json
 
 .cursor/
 .impeccable/
+
+# Local notes for AI tools. These stay on this machine.
+/LOCAL-SETUP.md
+/CLAUDE.local.md
+/.cursor/rules/local-setup.mdc
+/.agent/rules/local-setup.md
