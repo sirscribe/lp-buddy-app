@@ -3,9 +3,9 @@
 # Moves the search log out of data/ once, then pulls and rebuilds.
 set -euo pipefail
 
-# Set these to the directories on your server.
-root="/opt/apps/YOUR_APP"
-activity_dir="/opt/apps/YOUR_APP-activity"
+# Defaults match the live VPS. Override with LP_BUDDY_ROOT and LP_BUDDY_ACTIVITY_DIR.
+root="${LP_BUDDY_ROOT:-/opt/apps/lp-buddy}"
+activity_dir="${LP_BUDDY_ACTIVITY_DIR:-/opt/apps/lp-buddy-activity}"
 cd "$root"
 if [ "$(git rev-parse --show-toplevel)" != "$root" ] || [ ! -f docker-compose.prod.yml ]; then
   echo "This deploy only runs in $root"
