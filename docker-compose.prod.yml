@@ -1,0 +1,30 @@
+# A VPS with an existing Traefik proxy. Deploy with scripts/deploy.sh.
+# The search log is mounted from outside data/.
+#
+# Required in .env:
+#   TRAEFIK_HOST=YOUR_SERVER
+
+services:
+  app:
+    restart: always
+    environment:
+      ACTIVITY_PATH: /app/activity/activity.sqlite
+    volumes:
+      - /opt/apps/YOUR_APP-activity:/app/activity
+    ports: !reset []
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=YOUR_TRAEFIK_NETWORK
+      - traefik.http.routers.lpbuddy.rule=Host(`${TRAEFIK_HOST}`)
+      - traefik.http.routers.lpbuddy.entrypoints=web,websecure
+      - traefik.http.routers.lpbuddy.tls=true
+      - traefik.http.routers.lpbuddy.tls.certresolver=YOUR_CERT_RESOLVER
+      - traefik.http.services.lpbuddy.loadbalancer.server.port=8000
+    networks:
+      - default
+      - traefik
+
+networks:
+  traefik:
+    external: true
+    name: YOUR_TRAEFIK_NETWORK

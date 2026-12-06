@@ -1,0 +1,12 @@
+.venv
+.git
+.cursor
+.impeccable
+data
+.env
+.env.*
+!.env.example
+__pycache__
+.pytest_cache
+*.pyc
+tests

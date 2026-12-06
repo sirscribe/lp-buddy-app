@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Transcript · LP Buddy</title>
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f7f7;
+      --ink: #141414;
+      --margin: #595959;
+      --rule: #d9d9d9;
+      --field: #e4e4e4;
+      --sheet: #ffffff;
+      --ember: #f04b28;
+      --wash: #fde8e4;
+      --danger: #7a2418;
+      --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      --reading: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #c4c4c4 var(--field); }
+    ::selection { background: var(--wash); color: var(--ink); }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      caret-color: var(--ink);
+    }
+    .sheet { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+    .mast { background: var(--sheet); color: var(--ink); }
+    .mast .sheet { padding-top: 28px; padding-bottom: 32px; }
+    .mast-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    h1 a { color: inherit; text-decoration: none; }
+    h1 a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+    .mast-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
+    .mast-admin {
+      color: var(--margin);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .mast-admin:hover,
+    .mast-admin:focus-visible,
+    .mast-admin[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .imprint { margin: 14px 0 0; color: var(--margin); font-size: 0.9375rem; line-height: 1.55; }
+    .imprint a { color: inherit; text-underline-offset: 0.16em; }
+    .imprint a:hover { color: var(--ink); }
+    main { background: var(--field); }
+    .read-sheet { padding-top: 32px; padding-bottom: 72px; }
+    h2 {
+      margin: 4px 0 0;
+      color: var(--ember);
+      font-size: 1.5em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h3 {
+      margin: 28px 0 0;
+      max-width: 68ch;
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .meta { margin: 8px 0 0; color: var(--margin); font-size: 0.875rem; }
+    .show {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .actions { display: flex; flex-wrap: wrap; column-gap: 18px; margin: 0; }
+    .actions a, .find button, .more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .actions a:hover, .find button:hover, .more:hover { text-decoration-thickness: 3px; }
+    .find button:disabled { color: var(--margin); text-decoration: none; cursor: default; }
+    .find {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      margin-top: 4px;
+      padding: 8px 0;
+      background: var(--field);
+    }
+    .find[hidden], .gate[hidden], .error[hidden], #edition[hidden] { display: none; }
+    .find-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 4px 8px 4px 16px;
+      background: var(--sheet);
+      border-radius: 12px;
+    }
+    .find label {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .find input {
+      width: 14rem;
+      max-width: 100%;
+      min-height: 40px;
+      padding: 6px 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+    }
+    .find-count { margin: 0; color: var(--margin); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+    .gate { margin-top: 22px; max-width: 28rem; }
+    .gate label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .gate input {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 44px;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+    }
+    .gate button {
+      margin-top: 16px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 0;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .gate button:hover { background: var(--ember); }
+    .error { margin: 16px 0 0; color: var(--danger); }
+    .chapters { margin-top: 8px; }
+    .chapters h4 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .chapters .entries {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 56px;
+      margin-top: 8px;
+    }
+    .chapters .passage {
+      margin: 0 0 12px;
+      padding-top: 12px;
+      gap: 0 14px;
+    }
+    .chapters .passage.is-rest { display: none; }
+    .chapters.is-open .passage.is-rest { display: grid; }
+    .chapters .jump {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: var(--ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+      cursor: pointer;
+    }
+    .chapters .jump:hover,
+    .chapters .jump:focus-visible { text-decoration-color: var(--ember); }
+    .chapters .loc { margin-top: 0.15em; }
+    .more { margin: 2px 0 0; padding: 8px 0; letter-spacing: 0.02em; }
+    .passage {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 68ch);
+      gap: 2px 14px;
+      margin: 0 0 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .loc {
+      margin: 0.2em 0 0;
+      color: var(--ember);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    a.loc { width: max-content; padding: 0.04em 0.2em; }
+    a.loc:hover, a.loc:focus-visible { background: var(--wash); }
+    .line { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+    #segments .passage { scroll-margin-top: 96px; }
+    .speaker {
+      margin: 0 0 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    blockquote {
+      margin: 0;
+      font-family: var(--reading);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+    mark.hit { background: var(--wash); color: inherit; }
+    mark.hit.is-current { text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+    @media (min-width: 721px) {
+      .chapters .entries { grid-template-columns: 1fr 1fr; }
+      .chapters .passage:nth-child(even) { grid-template-columns: 1fr 4.75rem; }
+      .chapters .passage:nth-child(even) .loc {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        text-align: end;
+      }
+      .chapters .passage:nth-child(even) .line { grid-column: 1; grid-row: 1; }
+    }
+    @media (max-width: 720px) {
+      .sheet { padding-left: 18px; padding-right: 18px; }
+      .read-sheet { padding-bottom: 56px; }
+      .passage { grid-template-columns: 4.75rem minmax(0, 1fr); }
+      .find-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="sheet">
+      <div class="mast-top">
+        <h1><a href="/">LP Buddy</a></h1>
+        <nav class="mast-links" aria-label="Site">
+          <a class="mast-admin" href="/">Search</a>
+          <a class="mast-admin" href="/browse">Browse</a>
+          <a class="mast-admin" href="/admin">Admin</a>
+        </nav>
+      </div>
+      <p class="imprint">A private proof of concept for searching Live Free and sermons from Lakepointe Church in Rockwall, Texas. Catalog starts with content from January 1, 2025 onwards. The church has not been asked for permission, and none has been given. What the speakers say is their own view. Only Scripture is God-breathed and authoritative.</p>
+    </div>
+  </header>
+  <main>
+    <div class="sheet read-sheet">
+      <h2>Transcript</h2>
+      <form class="gate" id="gate" hidden>
+        <label for="access-code">Access code</label>
+        <input id="access-code" type="password" autocomplete="current-password" required>
+        <button type="submit">Enter</button>
+      </form>
+      <p class="error" id="error" hidden></p>
+      <article id="edition" hidden>
+        <h3 id="title"></h3>
+        <p class="meta" id="meta"></p>
+        <p class="actions" id="actions"></p>
+        <form class="find" id="find">
+          <div class="find-box">
+            <label for="q">Search this transcript</label>
+            <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+            <p class="find-count" id="find-count" aria-live="polite"></p>
+            <button type="button" id="prev">Previous</button>
+            <button type="button" id="next">Next</button>
+          </div>
+        </form>
+        <div class="chapters" id="chapters"></div>
+        <div id="segments"></div>
+      </article>
+    </div>
+  </main>
+  <script>
+    const episodeId = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
+    const editionEl = document.querySelector("#edition");
+    const titleEl = document.querySelector("#title");
+    const metaEl = document.querySelector("#meta");
+    const actionsEl = document.querySelector("#actions");
+    const chaptersEl = document.querySelector("#chapters");
+    const segmentsEl = document.querySelector("#segments");
+    const errorEl = document.querySelector("#error");
+    const gateEl = document.querySelector("#gate");
+    const accessCodeEl = document.querySelector("#access-code");
+    const findEl = document.querySelector("#find");
+    const queryEl = document.querySelector("#q");
+    const countEl = document.querySelector("#find-count");
+    const prevEl = document.querySelector("#prev");
+    const nextEl = document.querySelector("#next");
+    let hits = [];
+    let current = -1;
+    let queryTimer = 0;
+
+    function showLabel(show) {
+      return show === "live_free" ? "Live Free" : "Sermon";
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    }
+
+    function formatDuration(seconds) {
+      if (!seconds) return "";
+      const minutes = Math.round(seconds / 60);
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours} hr ${remainder} min` : `${hours} hr`;
+    }
+
+    function peopleLine(episode) {
+      if (episode.preacher) return episode.preacher;
+      return (episode.participants || []).filter(Boolean).join(", ");
+    }
+
+    function locationLink(href, timestamp, label) {
+      const link = document.createElement("a");
+      link.className = "loc";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = timestamp;
+      link.setAttribute("aria-label", label);
+      return link;
+    }
+
+    function scrollToTime(start) {
+      const rows = [...segmentsEl.querySelectorAll(".passage")];
+      const row = rows.find((item) => Number(item.dataset.start) >= start) || rows.at(-1);
+      row?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderChapters(episode) {
+      chaptersEl.replaceChildren();
+      chaptersEl.classList.remove("is-open");
+      const chapters = episode.chapters || [];
+      if (!chapters.length) return;
+      const heading = document.createElement("h4");
+      heading.textContent = "Chapter List";
+      const list = document.createElement("div");
+      list.className = "entries";
+      const previewCount = 4;
+      chapters.forEach((chapter, index) => {
+        const item = document.createElement("article");
+        item.className = "passage";
+        if (index >= previewCount) item.classList.add("is-rest");
+        if (chapter.youtube_url) item.append(locationLink(chapter.youtube_url, chapter.timestamp, `${chapter.title}, ${chapter.timestamp}`));
+        const line = document.createElement("p");
+        line.className = "line";
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = "jump";
+        jump.textContent = chapter.title;
+        jump.addEventListener("click", () => scrollToTime(chapter.start_sec));
+        line.append(jump);
+        item.append(line);
+        list.append(item);
+      });
+      chaptersEl.append(heading, list);
+      const hiddenCount = Math.max(0, chapters.length - previewCount);
+      if (!hiddenCount) return;
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "more";
+      more.setAttribute("aria-expanded", "false");
+      const moreLabel = `Show ${hiddenCount} more section${hiddenCount === 1 ? "" : "s"}`;
+      more.textContent = moreLabel;
+      more.addEventListener("click", () => {
+        const open = chaptersEl.classList.toggle("is-open");
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+        more.textContent = open ? "Show fewer sections" : moreLabel;
+      });
+      chaptersEl.append(more);
+    }
+
+    function renderSegments(episode) {
+      segmentsEl.replaceChildren();
+      let previous = null;
+      for (const segment of episode.segments || []) {
+        const item = document.createElement("article");
+        item.className = "passage";
+        item.dataset.start = String(segment.start_sec);
+        item.dataset.text = segment.text;
+        if (segment.youtube_url) {
+          item.append(locationLink(segment.youtube_url, segment.timestamp, `${segment.timestamp} on YouTube`));
+        }
+        const body = document.createElement("div");
+        if (segment.speaker && segment.speaker !== previous) {
+          const speaker = document.createElement("p");
+          speaker.className = "speaker";
+          speaker.textContent = segment.speaker;
+          body.append(speaker);
+        }
+        previous = segment.speaker || previous;
+        const quote = document.createElement("blockquote");
+        quote.textContent = segment.text;
+        body.append(quote);
+        item.append(body);
+        segmentsEl.append(item);
+      }
+      applyQuery(queryEl.value, false);
+    }
+
+    function paintCount() {
+      if (!queryEl.value.trim()) {
+        countEl.textContent = "";
+      } else if (!hits.length) {
+        countEl.textContent = "No matches";
+      } else {
+        countEl.textContent = `${current + 1} of ${hits.length}`;
+      }
+      prevEl.disabled = hits.length < 2;
+      nextEl.disabled = hits.length < 2;
+    }
+
+    function paintCurrent() {
+      for (const mark of hits) mark.classList.remove("is-current");
+      const mark = hits[current];
+      if (mark) {
+        mark.classList.add("is-current");
+        mark.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      paintCount();
+    }
+
+    function applyQuery(query, remember) {
+      const needle = query.trim();
+      hits = [];
+      current = -1;
+      const want = needle.toLowerCase();
+      for (const item of segmentsEl.querySelectorAll(".passage")) {
+        const text = item.dataset.text || "";
+        const quote = item.querySelector("blockquote");
+        quote.replaceChildren();
+        if (!want) {
+          quote.textContent = text;
+          continue;
+        }
+        const lower = text.toLowerCase();
+        let from = 0;
+        let index = lower.indexOf(want, from);
+        if (index < 0) {
+          quote.textContent = text;
+          continue;
+        }
+        while (index >= 0) {
+          quote.append(document.createTextNode(text.slice(from, index)));
+          const mark = document.createElement("mark");
+          mark.className = "hit";
+          mark.textContent = text.slice(index, index + needle.length);
+          quote.append(mark);
+          hits.push(mark);
+          from = index + needle.length;
+          index = lower.indexOf(want, from);
+        }
+        quote.append(document.createTextNode(text.slice(from)));
+      }
+      if (hits.length) current = 0;
+      paintCurrent();
+      if (remember) {
+        const url = new URL(location.href);
+        if (needle) url.searchParams.set("q", needle);
+        else url.searchParams.delete("q");
+        history.replaceState(null, "", url);
+      }
+    }
+
+    function step(direction) {
+      if (!hits.length) return;
+      current = (current + direction + hits.length) % hits.length;
+      paintCurrent();
+    }
+
+    function showGate() {
+      editionEl.hidden = true;
+      gateEl.hidden = false;
+      errorEl.hidden = true;
+      accessCodeEl.focus();
+    }
+
+    function showError(message) {
+      editionEl.hidden = true;
+      errorEl.hidden = false;
+      errorEl.textContent = message;
+    }
+
+    function renderEpisode(episode) {
+      document.title = `${episode.title} · Transcript · LP Buddy`;
+      titleEl.textContent = episode.title;
+      metaEl.replaceChildren();
+      const label = document.createElement("span");
+      label.className = "show";
+      label.textContent = showLabel(episode.show);
+      metaEl.append(label);
+      const details = [formatDate(episode.published_at), formatDuration(episode.duration_sec), peopleLine(episode)].filter(Boolean);
+      if (details.length) metaEl.append(document.createTextNode(` · ${details.join(" · ")}`));
+      actionsEl.replaceChildren();
+      if (episode.youtube_url) {
+        const watch = document.createElement("a");
+        watch.href = episode.youtube_url;
+        watch.target = "_blank";
+        watch.rel = "noopener noreferrer";
+        watch.textContent = "Watch on YouTube";
+        actionsEl.append(watch);
+      }
+      editionEl.hidden = false;
+      gateEl.hidden = true;
+      renderChapters(episode);
+      renderSegments(episode);
+    }
+
+    async function load() {
+      errorEl.hidden = true;
+      let response;
+      try {
+        response = await fetch(`/api/episodes/${encodeURIComponent(episodeId)}/transcript`);
+      } catch (err) {
+        showError("The transcript could not be reached.");
+        return;
+      }
+      if (response.status === 401) {
+        showGate();
+        return;
+      }
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        showError(typeof data.detail === "string" ? data.detail : "That transcript is not available.");
+        return;
+      }
+      renderEpisode(data);
+    }
+
+    queryEl.value = new URLSearchParams(location.search).get("q") || "";
+    queryEl.addEventListener("input", () => {
+      window.clearTimeout(queryTimer);
+      queryTimer = window.setTimeout(() => applyQuery(queryEl.value, true), 120);
+    });
+    findEl.addEventListener("submit", (event) => {
+      event.preventDefault();
+      step(event.shiftKey ? -1 : 1);
+    });
+    prevEl.addEventListener("click", () => step(-1));
+    nextEl.addEventListener("click", () => step(1));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && document.activeElement !== queryEl && document.activeElement !== accessCodeEl) {
+        event.preventDefault();
+        queryEl.focus();
+      }
+      if (event.key === "Escape" && document.activeElement === queryEl) {
+        queryEl.value = "";
+        applyQuery("", true);
+      }
+    });
+    gateEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const response = await fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: accessCodeEl.value }),
+      });
+      if (!response.ok) {
+        errorEl.hidden = false;
+        errorEl.textContent = "That access code is not right.";
+        accessCodeEl.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      load();
+    });
+
+    fetch("/api/session")
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.required && !data.ok) {
+          showGate();
+          return;
+        }
+        load();
+      })
+      .catch(() => showError("The transcript could not be reached."));
+  </script>
+</body>
+</html>

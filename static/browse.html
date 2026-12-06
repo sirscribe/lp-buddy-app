@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Browse the catalog · LP Buddy</title>
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f7f7;
+      --ink: #141414;
+      --margin: #595959;
+      --rule: #d9d9d9;
+      --field: #e4e4e4;
+      --sheet: #ffffff;
+      --charcoal: #1c1c1c;
+      --mast-ink: #f3f3f3;
+      --mast-muted: #d2d2d2;
+      --ember: #f04b28;
+      --mic: #3c92a2;
+      --wash: #fde8e4;
+      --danger: #7a2418;
+      --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #c4c4c4 var(--page); }
+    ::selection { background: var(--wash); color: var(--ink); }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      caret-color: var(--ink);
+    }
+    .sheet { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+    .mast { background: var(--sheet); color: var(--ink); }
+    .mast .sheet { padding-top: 28px; padding-bottom: 32px; }
+    .mast-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    h1 { margin: 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    h1 a { color: inherit; text-decoration: none; }
+    h1 a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+    .mast-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
+    .mast-admin {
+      color: var(--margin);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .mast-admin:hover,
+    .mast-admin:focus-visible,
+    .mast-admin[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .imprint { margin: 14px 0 0; color: var(--margin); font-size: 0.9375rem; line-height: 1.55; }
+    .imprint a { color: inherit; text-underline-offset: 0.16em; }
+    .imprint a:hover { color: var(--ink); }
+    main { background: var(--field); }
+    .browse-sheet { padding-top: 32px; padding-bottom: 72px; }
+    h2 {
+      margin: 4px 0 0;
+      color: var(--ember);
+      font-size: 1.5em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .scope {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 12px 0 0;
+      color: var(--margin);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .scope-count { font-variant-numeric: tabular-nums; }
+    .scope-sep { margin: 0 0.55em; }
+    #filters { display: contents; }
+    #filters[hidden] { display: none; }
+    .scope-count:empty + #filters > .scope-sep:first-child { display: none; }
+    .scope button {
+      min-height: 44px;
+      margin: 0;
+      padding: 10px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .scope button:hover,
+    .scope button:focus-visible,
+    .scope button[aria-pressed="true"] {
+      text-decoration-color: var(--ember);
+    }
+    .scope .choices {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 16px;
+    }
+    .scope .choices[hidden] { display: none; }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px;
+    }
+    .gate { margin-top: 22px; max-width: 28rem; }
+    .gate[hidden], .error[hidden], .pager[hidden], #list[hidden] { display: none; }
+    .gate label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .gate input {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 44px;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+    }
+    .gate button {
+      margin-top: 16px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 0;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .gate button:hover { background: var(--ember); }
+    .error { margin: 16px 0 0; color: var(--danger); }
+    .edition {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+    }
+    .edition:first-child { margin-top: 28px; }
+    .edition h3 {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .edition h3 a {
+      display: grid;
+      grid-template-columns: 1.15em minmax(0, 1fr);
+      column-gap: 0.4em;
+      align-items: start;
+      color: inherit;
+      text-decoration: none;
+    }
+    .edition h3 a .mark { margin: 0.12em 0 0; }
+    .edition h3 .title { text-wrap: balance; }
+    .edition h3 a:hover .title,
+    .edition h3 a:focus-visible .title { text-decoration: underline; text-underline-offset: 0.12em; }
+    .mark {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      margin: 0 0.4em 0 0;
+      vertical-align: -0.18em;
+      overflow: visible;
+    }
+    .mark path {
+      fill: none;
+      stroke: var(--ember);
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mark-live path { stroke: var(--mic); }
+    .meta { margin: 8px 0 0; color: var(--margin); font-size: 0.875rem; }
+    .actions { display: flex; flex-wrap: wrap; column-gap: 18px; margin: 0; }
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+    .actions a:hover { text-decoration-thickness: 3px; }
+    .show {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    .pager button {
+      min-height: 44px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .pager button:hover { text-decoration-thickness: 3px; }
+    .pager button:disabled {
+      color: var(--margin);
+      text-decoration: none;
+      cursor: default;
+    }
+    .pager p { margin: 0; font-variant-numeric: tabular-nums; }
+    .empty { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
+    @media (max-width: 720px) {
+      .sheet { padding-left: 18px; padding-right: 18px; }
+      .browse-sheet { padding-bottom: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="sheet">
+      <div class="mast-top">
+        <h1><a href="/">LP Buddy</a></h1>
+        <nav class="mast-links" aria-label="Site">
+          <a class="mast-admin" href="/">Search</a>
+          <a class="mast-admin" href="/browse" aria-current="page">Browse</a>
+          <a class="mast-admin" href="/admin">Admin</a>
+        </nav>
+      </div>
+      <p class="imprint">A private proof of concept for searching Live Free and sermons from Lakepointe Church in Rockwall, Texas. Catalog starts with content from January 1, 2025 onwards. The church has not been asked for permission, and none has been given. What the speakers say is their own view. Only Scripture is God-breathed and authoritative.</p>
+    </div>
+  </header>
+  <main>
+    <div class="sheet browse-sheet">
+      <h2>Browse the catalog</h2>
+      <p class="scope" id="scope">
+        <span class="scope-count" id="count">Loading the catalog…</span>
+        <span id="filters" hidden>
+          <span class="scope-sep" aria-hidden="true">·</span>
+          <button type="button" id="show-phrase" aria-expanded="false" aria-controls="show-choices">All</button>
+          <span class="choices" id="show-choices" hidden role="group" aria-label="Show"></span>
+          <span class="scope-sep" aria-hidden="true">·</span>
+          <button type="button" id="sort-phrase" aria-expanded="false" aria-controls="sort-choices">Newest</button>
+          <span class="choices" id="sort-choices" hidden role="group" aria-label="Sort"></span>
+          <span class="scope-sep" aria-hidden="true">·</span>
+          <button type="button" id="limit-phrase" aria-expanded="false" aria-controls="limit-choices">50 at a time</button>
+          <span class="choices" id="limit-choices" hidden role="group" aria-label="At a time"></span>
+        </span>
+      </p>
+      <form class="gate" id="gate" hidden>
+        <label for="access-code">Access code</label>
+        <input id="access-code" type="password" autocomplete="current-password" required>
+        <button type="submit">Enter</button>
+      </form>
+      <div id="list">
+        <p class="error" id="error" hidden></p>
+        <div id="editions"></div>
+        <nav class="pager" id="pager" aria-label="Pages" hidden>
+          <button type="button" id="prev">Previous</button>
+          <p id="range"></p>
+          <button type="button" id="next">Next</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <script>
+    const SHOWS = [
+      { value: "all", label: "All" },
+      { value: "live_free", label: "Live Free" },
+      { value: "sermon", label: "Sermons" },
+    ];
+    const SORTS = [
+      { value: "newest", label: "Newest" },
+      { value: "oldest", label: "Oldest" },
+      { value: "title", label: "Title" },
+      { value: "title_desc", label: "Title, reversed" },
+      { value: "longest", label: "Longest" },
+      { value: "shortest", label: "Shortest" },
+    ];
+    const LIMITS = [25, 50, 100];
+    const countEl = document.querySelector("#count");
+    const filtersEl = document.querySelector("#filters");
+    const showPhraseEl = document.querySelector("#show-phrase");
+    const sortPhraseEl = document.querySelector("#sort-phrase");
+    const limitPhraseEl = document.querySelector("#limit-phrase");
+    const showChoicesEl = document.querySelector("#show-choices");
+    const sortChoicesEl = document.querySelector("#sort-choices");
+    const limitChoicesEl = document.querySelector("#limit-choices");
+    const listEl = document.querySelector("#list");
+    const editionsEl = document.querySelector("#editions");
+    const errorEl = document.querySelector("#error");
+    const pagerEl = document.querySelector("#pager");
+    const rangeEl = document.querySelector("#range");
+    const prevEl = document.querySelector("#prev");
+    const nextEl = document.querySelector("#next");
+    const gateEl = document.querySelector("#gate");
+    const accessCodeEl = document.querySelector("#access-code");
+    let state = readState();
+
+    function readState() {
+      const params = new URLSearchParams(location.search);
+      const show = SHOWS.some((item) => item.value === params.get("show")) ? params.get("show") : "all";
+      const sort = SORTS.some((item) => item.value === params.get("sort")) ? params.get("sort") : "newest";
+      const limit = LIMITS.includes(Number(params.get("limit"))) ? Number(params.get("limit")) : 50;
+      const page = Math.max(1, Number(params.get("page")) || 1);
+      return { show, sort, limit, page };
+    }
+
+    function writeState(next, replace) {
+      state = next;
+      const params = new URLSearchParams();
+      if (state.show !== "all") params.set("show", state.show);
+      if (state.sort !== "newest") params.set("sort", state.sort);
+      if (state.limit !== 50) params.set("limit", String(state.limit));
+      if (state.page !== 1) params.set("page", String(state.page));
+      const query = params.toString();
+      const url = query ? `${location.pathname}?${query}` : location.pathname;
+      history[replace ? "replaceState" : "pushState"](state, "", url);
+    }
+
+    function showLabel(show) {
+      return show === "live_free" ? "Live Free" : "Sermon";
+    }
+
+    function kindMark(show) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", show === "live_free" ? "mark mark-live" : "mark");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const paths = show === "live_free"
+        ? [
+            "M9.2 11.2V6a2.8 2.8 0 0 1 5.6 0v5.2a2.8 2.8 0 0 1-5.6 0z",
+            "M10.4 7.2h3.2M10.4 9.2h3.2",
+            "M6.8 11a5.2 5.2 0 0 1 10.4 0",
+            "M12 16.2v2.8M8.4 19h7.2",
+          ]
+        : [
+            "M3 5.6h6.1A2.9 2.9 0 0 1 12 8.5v11.2A2.9 2.9 0 0 0 9.1 16.8H3z",
+            "M21 5.6h-6.1A2.9 2.9 0 0 0 12 8.5v11.2a2.9 2.9 0 0 1 2.9-2.9H21z",
+          ];
+      for (const d of paths) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.append(path);
+      }
+      return svg;
+    }
+
+    function fillTitle(heading, title, href, show) {
+      const mark = kindMark(show);
+      if (!href) {
+        heading.append(mark, document.createTextNode(title));
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const label = document.createElement("span");
+      label.className = "title";
+      label.textContent = title;
+      link.append(mark, label);
+      heading.append(link);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    }
+
+    function formatDuration(seconds) {
+      if (!seconds) return "";
+      const minutes = Math.round(seconds / 60);
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours} hr ${remainder} min` : `${hours} hr`;
+    }
+
+    function peopleLine(episode) {
+      if (episode.preacher) return episode.preacher;
+      return (episode.participants || []).filter(Boolean).join(", ");
+    }
+
+    const PHRASES = {
+      show: { button: showPhraseEl, choices: showChoicesEl, label: "Show" },
+      sort: { button: sortPhraseEl, choices: sortChoicesEl, label: "Sort" },
+      limit: { button: limitPhraseEl, choices: limitChoicesEl, label: "At a time" },
+    };
+
+    function optionLabel(key) {
+      if (key === "show") return SHOWS.find((item) => item.value === state.show).label;
+      if (key === "sort") return SORTS.find((item) => item.value === state.sort).label;
+      return `${state.limit} at a time`;
+    }
+
+    function optionsFor(key) {
+      if (key === "show") return SHOWS;
+      if (key === "sort") return SORTS;
+      return LIMITS.map((value) => ({ value, label: `${value} at a time` }));
+    }
+
+    function paintPhrases() {
+      for (const [key, phrase] of Object.entries(PHRASES)) {
+        const label = optionLabel(key);
+        phrase.button.textContent = label;
+        phrase.button.setAttribute("aria-label", `${phrase.label}: ${label}`);
+      }
+    }
+
+    function closeChoices() {
+      for (const phrase of Object.values(PHRASES)) {
+        phrase.choices.hidden = true;
+        phrase.button.hidden = false;
+        phrase.button.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function choose(key, value) {
+      const phrase = PHRASES[key];
+      closeChoices();
+      if (state[key] !== value) {
+        writeState({ ...state, [key]: value, page: 1 });
+        load();
+      }
+      phrase.button.focus();
+    }
+
+    function openChoices(key) {
+      closeChoices();
+      const phrase = PHRASES[key];
+      phrase.choices.replaceChildren();
+      for (const option of optionsFor(key)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = option.label;
+        button.setAttribute("aria-pressed", option.value === state[key] ? "true" : "false");
+        button.addEventListener("click", () => choose(key, option.value));
+        phrase.choices.append(button);
+      }
+      phrase.button.hidden = true;
+      phrase.choices.hidden = false;
+      phrase.button.setAttribute("aria-expanded", "true");
+      phrase.choices.querySelector('[aria-pressed="true"]')?.focus();
+    }
+
+    function renderEdition(episode) {
+      const section = document.createElement("article");
+      section.className = "edition";
+      const heading = document.createElement("h3");
+      fillTitle(heading, episode.title, episode.youtube_url, episode.show);
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      const label = document.createElement("span");
+      label.className = "show";
+      label.textContent = showLabel(episode.show);
+      meta.append(label);
+      const details = [formatDate(episode.published_at), formatDuration(episode.duration_sec), peopleLine(episode)].filter(Boolean);
+      if (details.length) meta.append(document.createTextNode(` · ${details.join(" · ")}`));
+      const actions = document.createElement("p");
+      actions.className = "actions";
+      if (episode.youtube_url) {
+        const watch = document.createElement("a");
+        watch.href = episode.youtube_url;
+        watch.target = "_blank";
+        watch.rel = "noopener noreferrer";
+        watch.textContent = "Watch";
+        actions.append(watch);
+      }
+      const transcript = document.createElement("a");
+      transcript.href = `/t/${encodeURIComponent(episode.id)}`;
+      transcript.textContent = "Transcript";
+      actions.append(transcript);
+      section.append(heading, meta, actions);
+      return section;
+    }
+
+    function rangeLabel(data) {
+      if (!data.total) return "0 items";
+      const start = (data.page - 1) * data.limit + 1;
+      const end = Math.min(data.total, start + data.episodes.length - 1);
+      const noun = data.total === 1 ? "item" : "items";
+      if (data.pages <= 1) return `${data.total} ${noun}`;
+      return `${start}–${end} of ${data.total} ${noun}`;
+    }
+
+    async function load() {
+      errorEl.hidden = true;
+      closeChoices();
+      paintPhrases();
+      filtersEl.hidden = false;
+      countEl.textContent = "Loading the catalog…";
+      editionsEl.replaceChildren();
+      pagerEl.hidden = true;
+      const params = new URLSearchParams({
+        show: state.show,
+        sort: state.sort,
+        page: String(state.page),
+        limit: String(state.limit),
+      });
+      let response;
+      try {
+        response = await fetch(`/api/catalog?${params}`);
+      } catch (err) {
+        countEl.textContent = "";
+        errorEl.hidden = false;
+        errorEl.textContent = "The catalog could not be reached.";
+        return;
+      }
+      if (response.status === 401) {
+        listEl.hidden = true;
+        gateEl.hidden = false;
+        filtersEl.hidden = true;
+        countEl.textContent = "Enter the access code to browse this catalog.";
+        accessCodeEl.focus();
+        return;
+      }
+      const data = await response.json();
+      if (!response.ok) {
+        countEl.textContent = "";
+        errorEl.hidden = false;
+        errorEl.textContent = typeof data.detail === "string" ? data.detail : "That catalog page is not available.";
+        return;
+      }
+      if (data.pages && state.page > data.pages) {
+        writeState({ ...state, page: data.pages }, true);
+        load();
+        return;
+      }
+      const episodes = data.episodes || [];
+      countEl.textContent = rangeLabel(data);
+      if (!episodes.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No items are in this list.";
+        editionsEl.append(empty);
+      } else {
+        for (const episode of episodes) editionsEl.append(renderEdition(episode));
+      }
+      rangeEl.textContent = data.pages > 1 ? `Page ${data.page} of ${data.pages}` : "";
+      prevEl.disabled = data.page <= 1;
+      nextEl.disabled = !data.pages || data.page >= data.pages;
+      pagerEl.hidden = data.pages <= 1;
+      prevEl.onclick = () => {
+        if (state.page <= 1) return;
+        writeState({ ...state, page: state.page - 1 });
+        load();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      nextEl.onclick = () => {
+        if (!data.pages || state.page >= data.pages) return;
+        writeState({ ...state, page: state.page + 1 });
+        load();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    gateEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const response = await fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: accessCodeEl.value }),
+      });
+      if (!response.ok) {
+        errorEl.hidden = false;
+        errorEl.textContent = "That access code is not right.";
+        listEl.hidden = false;
+        accessCodeEl.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      gateEl.hidden = true;
+      listEl.hidden = false;
+      load();
+    });
+
+    showPhraseEl.addEventListener("click", () => openChoices("show"));
+    sortPhraseEl.addEventListener("click", () => openChoices("sort"));
+    limitPhraseEl.addEventListener("click", () => openChoices("limit"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeChoices();
+    });
+    document.addEventListener("click", (event) => {
+      if (!document.querySelector("#scope").contains(event.target)) closeChoices();
+    });
+
+    window.addEventListener("popstate", () => {
+      state = readState();
+      load();
+    });
+
+    fetch("/api/session")
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.required && !data.ok) {
+          listEl.hidden = true;
+          gateEl.hidden = false;
+          filtersEl.hidden = true;
+          countEl.textContent = "Enter the access code to browse this catalog.";
+          accessCodeEl.focus();
+          return;
+        }
+        load();
+      })
+      .catch(() => {
+        countEl.textContent = "";
+        errorEl.hidden = false;
+        errorEl.textContent = "The catalog could not be reached.";
+      });
+  </script>
+</body>
+</html>

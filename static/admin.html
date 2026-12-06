@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>LP Buddy admin</title>
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f7f7;
+      --ink: #141414;
+      --margin: #595959;
+      --sheet: #ffffff;
+      --charcoal: #1c1c1c;
+      --ember: #f04b28;
+      --ember-hot: #ff5a36;
+      --danger: #7a2418;
+      --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .mast { background: var(--sheet); color: var(--ink); }
+    .sheet { max-width: 960px; margin: 0 auto; padding: 28px 24px 64px; }
+    .mast .sheet { padding-top: 22px; padding-bottom: 22px; }
+    .mast-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .mast-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
+    .mast-links a {
+      color: var(--margin);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .mast-links a:hover,
+    .mast-links a:focus-visible,
+    .mast-links a[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+    h1 { margin: 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.03em; }
+    h1 a { color: inherit; text-decoration: none; }
+    h2 { margin: 36px 0 12px; color: var(--ember); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .gate, .totals { display: grid; gap: 12px; }
+    .gate[hidden], #report[hidden] { display: none; }
+    .gate { max-width: 28rem; margin-top: 28px; }
+    label { display: block; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 0;
+      background: var(--sheet);
+      color: var(--ink);
+      font: inherit;
+    }
+    button {
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 18px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--ember); }
+    button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+    .scope {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.35em;
+      margin: 0 0 12px;
+      color: var(--margin);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    #search-filters { display: contents; }
+    .scope a { display: inline-block; }
+    .scope button,
+    .scope a {
+      display: inline-block;
+      min-height: 44px;
+      margin: 0;
+      padding: 10px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .scope button:hover,
+    .scope button:focus-visible,
+    .scope button[aria-pressed="true"],
+    .scope a:hover,
+    .scope a:focus-visible {
+      background: transparent;
+      color: var(--ink);
+      text-decoration-color: var(--ember);
+    }
+    #search-actions, #search-clear-wrap { display: contents; }
+    #search-clear-wrap[hidden] { display: none; }
+    #search-clear-confirm {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 16px;
+    }
+    #search-clear-confirm[hidden] { display: none; }
+    #search-clear-yes { text-decoration-color: var(--ember); }
+    .scope .choices { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+    .scope .choices[hidden] { display: none; }
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      margin: 18px 0 0;
+    }
+    .pager[hidden] { display: none; }
+    .pager button {
+      min-height: 44px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .pager button:hover { background: transparent; color: var(--ink); text-decoration-thickness: 3px; }
+    .pager button:disabled {
+      background: transparent;
+      color: var(--margin);
+      text-decoration: none;
+      cursor: default;
+    }
+    .pager p { margin: 0; font-variant-numeric: tabular-nums; }
+    .check { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; }
+    .check button { background: var(--ember); color: var(--ink); }
+    .check button:hover,
+    .check button:focus-visible { background: var(--ember-hot); color: var(--ink); }
+    .check button:disabled { opacity: 0.6; cursor: wait; }
+    .check .note { margin: 0; }
+    .error { color: var(--danger); }
+    .totals { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+    .totals div { background: var(--sheet); padding: 16px; }
+    .totals strong { display: block; font-size: 1.5rem; letter-spacing: -0.03em; }
+    .totals span { color: var(--margin); font-size: 0.875rem; }
+    .note { margin: 12px 0 0; color: var(--margin); font-size: 0.875rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--sheet); }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4e4e4; }
+    th { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--margin); font-weight: 500; }
+    td a { color: inherit; }
+    .empty { color: var(--margin); }
+    @media (max-width: 720px) {
+      .totals { grid-template-columns: 1fr; }
+      table { font-size: 0.875rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="sheet">
+      <div class="mast-top">
+        <h1><a href="/">LP Buddy</a></h1>
+        <nav class="mast-links" aria-label="Site">
+          <a href="/">Search</a>
+          <a href="/browse">Browse</a>
+          <a href="/admin" aria-current="page">Admin</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="sheet">
+    <form class="gate" id="gate">
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Enter</button>
+      <p class="error" id="error" hidden></p>
+    </form>
+    <section id="report" hidden>
+      <div class="check">
+        <button type="button" id="check">Check for new items</button>
+        <p class="note" id="check-status" aria-live="polite"></p>
+      </div>
+      <div class="totals">
+        <div><strong id="search-count">0</strong><span>Searches</span></div>
+        <div><strong id="click-count">0</strong><span>Link clicks</span></div>
+        <div><strong id="cost">$0</strong><span>Estimated Claude cost</span></div>
+      </div>
+      <p class="note" id="tokens"></p>
+      <h2 id="searches-title">Searches</h2>
+      <p class="scope" id="search-scope">
+        <span id="search-count-line">Loading searches…</span>
+        <span id="search-filters">
+          <span aria-hidden="true">·</span>
+          <button type="button" id="search-limit" aria-expanded="false" aria-controls="search-limit-choices">50 at a time</button>
+          <span class="choices" id="search-limit-choices" hidden role="group" aria-label="At a time"></span>
+        </span>
+        <span id="search-actions">
+          <span aria-hidden="true">·</span>
+          <a id="search-export" href="/api/admin/searches.csv">Export</a>
+          <span id="search-clear-wrap">
+            <span aria-hidden="true">·</span>
+            <button type="button" id="search-clear">Clear list</button>
+            <span id="search-clear-confirm" hidden>
+              <span>Are you sure? This removes every search. Link clicks stay.</span>
+              <button type="button" id="search-clear-yes">Yes, clear the list</button>
+              <button type="button" id="search-clear-no">Cancel</button>
+            </span>
+          </span>
+        </span>
+      </p>
+      <div id="searches"></div>
+      <nav class="pager" id="search-pager" aria-label="Search pages" hidden>
+        <button type="button" id="search-prev">Previous</button>
+        <p id="search-range"></p>
+        <button type="button" id="search-next">Next</button>
+      </nav>
+      <h2>Dropped summaries</h2>
+      <p class="note" id="dropped-count"></p>
+      <div id="dropped"></div>
+      <h2>Link clicks</h2>
+      <div id="clicks"></div>
+    </section>
+  </main>
+  <script>
+    const gateEl = document.querySelector("#gate");
+    const reportEl = document.querySelector("#report");
+    const errorEl = document.querySelector("#error");
+    const passwordEl = document.querySelector("#password");
+
+    function money(value) {
+      return `$${Number(value || 0).toFixed(4)}`;
+    }
+
+    function when(iso) {
+      if (!iso) return "";
+      return new Date(iso).toLocaleString();
+    }
+
+    function table(rows, columns) {
+      if (!rows.length) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = "Nothing yet.";
+        return p;
+      }
+      const tableEl = document.createElement("table");
+      const head = document.createElement("tr");
+      for (const column of columns) {
+        const cell = document.createElement("th");
+        cell.textContent = column.label;
+        head.append(cell);
+      }
+      tableEl.append(head);
+      for (const row of rows) {
+        const line = document.createElement("tr");
+        for (const column of columns) {
+          const cell = document.createElement("td");
+          const value = column.value(row);
+          const href = column.href ? column.href(row) : "";
+          if (href) {
+            const link = document.createElement("a");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = value;
+            cell.append(link);
+          } else {
+            cell.textContent = value;
+          }
+          line.append(cell);
+        }
+        tableEl.append(line);
+      }
+      return tableEl;
+    }
+
+    const checkButton = document.querySelector("#check");
+    const checkStatus = document.querySelector("#check-status");
+    let watchTimer = 0;
+    let watchStarted = 0;
+    let sawRunning = false;
+
+    function outcomeText(message) {
+      const match = /^Indexed (\d+) episodes, (\d+) failed, (\d+) new$/.exec(message || "");
+      if (!match) {
+        if (!message || message === "Fetching podcast feeds" || message.startsWith("Indexing ")) return "";
+        return message;
+      }
+      const failed = Number(match[2]);
+      const created = Number(match[3]);
+      if (created === 0 && failed === 0) return "Nothing new.";
+      const added = created === 1 ? "Added 1 new item." : `Added ${created} new items.`;
+      if (!failed) return added;
+      const problem = failed === 1 ? "1 item could not be indexed." : `${failed} items could not be indexed.`;
+      return `${added} ${problem}`;
+    }
+
+    function paintCheck(data) {
+      if (data.syncing) {
+        checkButton.disabled = true;
+        checkButton.textContent = "Checking…";
+        checkStatus.textContent = data.message || "Checking the podcast feeds.";
+        return;
+      }
+      checkButton.disabled = false;
+      checkButton.textContent = "Check for new items";
+      const checked = data.last_sync_at ? `Last check ${when(data.last_sync_at)}.` : "No check has run yet.";
+      const outcome = outcomeText(data.message);
+      checkStatus.textContent = outcome ? `${checked} ${outcome}` : checked;
+    }
+
+    function stopWatch() {
+      if (watchTimer) clearTimeout(watchTimer);
+      watchTimer = 0;
+    }
+
+    async function readCheck() {
+      const response = await fetch("/api/admin/sync");
+      if (response.status === 401) {
+        stopWatch();
+        reportEl.hidden = true;
+        gateEl.hidden = false;
+        return null;
+      }
+      if (!response.ok) return null;
+      return response.json();
+    }
+
+    function scheduleWatch() {
+      watchTimer = setTimeout(watchCheck, 1500);
+    }
+
+    async function watchCheck() {
+      const data = await readCheck();
+      if (!data) return;
+      if (data.syncing) sawRunning = true;
+      paintCheck(data);
+      const finishedAfterClick = data.last_sync_at && Date.parse(data.last_sync_at) >= watchStarted - 1000;
+      if (data.syncing) {
+        scheduleWatch();
+        return;
+      }
+      if (sawRunning || finishedAfterClick) {
+        sawRunning = false;
+        return;
+      }
+      if (Date.now() - watchStarted > 20000) {
+        checkButton.disabled = false;
+        checkButton.textContent = "Check for new items";
+        checkStatus.textContent = "The check did not start. Try again.";
+        return;
+      }
+      scheduleWatch();
+    }
+
+    const SEARCH_LIMITS = [25, 50, 100];
+    const searchCountLine = document.querySelector("#search-count-line");
+    const searchLimitButton = document.querySelector("#search-limit");
+    const searchLimitChoices = document.querySelector("#search-limit-choices");
+    const searchPager = document.querySelector("#search-pager");
+    const searchRange = document.querySelector("#search-range");
+    const searchPrev = document.querySelector("#search-prev");
+    const searchNext = document.querySelector("#search-next");
+    const searchClearWrap = document.querySelector("#search-clear-wrap");
+    const searchClear = document.querySelector("#search-clear");
+    const searchClearConfirm = document.querySelector("#search-clear-confirm");
+    const searchClearYes = document.querySelector("#search-clear-yes");
+    const searchClearNo = document.querySelector("#search-clear-no");
+    let searchState = readSearchState();
+
+    function readSearchState() {
+      const params = new URLSearchParams(location.search);
+      const limit = SEARCH_LIMITS.includes(Number(params.get("limit"))) ? Number(params.get("limit")) : 50;
+      const page = Math.max(1, Number(params.get("page")) || 1);
+      return { limit, page };
+    }
+
+    function writeSearchState(next, replace = false) {
+      searchState = next;
+      const params = new URLSearchParams();
+      if (searchState.limit !== 50) params.set("limit", String(searchState.limit));
+      if (searchState.page !== 1) params.set("page", String(searchState.page));
+      const query = params.toString();
+      const url = query ? `${location.pathname}?${query}` : location.pathname;
+      history[replace ? "replaceState" : "pushState"](null, "", url);
+    }
+
+    function closeSearchChoices() {
+      searchLimitChoices.hidden = true;
+      searchLimitButton.hidden = false;
+      searchLimitButton.setAttribute("aria-expanded", "false");
+    }
+
+    function closeClearConfirm() {
+      searchClearConfirm.hidden = true;
+      searchClear.hidden = false;
+    }
+
+    function searchRangeLabel(data) {
+      const total = data.searches || 0;
+      if (!total) return "0 searches";
+      const noun = total === 1 ? "search" : "searches";
+      if ((data.search_pages || 0) <= 1) return `${total} ${noun}`;
+      const start = (data.search_page - 1) * data.search_limit + 1;
+      const end = Math.min(total, start + (data.recent_searches || []).length - 1);
+      return `${start}–${end} of ${total} ${noun}`;
+    }
+
+    function paintSearchList(data) {
+      searchLimitButton.textContent = `${data.search_limit} at a time`;
+      searchLimitButton.setAttribute("aria-label", `At a time: ${data.search_limit} at a time`);
+      searchCountLine.textContent = searchRangeLabel(data);
+      const pages = data.search_pages || 0;
+      searchRange.textContent = pages > 1 ? `Page ${data.search_page} of ${pages}` : "";
+      searchPrev.disabled = data.search_page <= 1;
+      searchNext.disabled = !pages || data.search_page >= pages;
+      searchPager.hidden = pages <= 1;
+      searchClearWrap.hidden = !data.searches;
+      if (!data.searches) closeClearConfirm();
+    }
+
+    function paint(data) {
+      document.querySelector("#search-count").textContent = String(data.searches);
+      document.querySelector("#click-count").textContent = String(data.clicks);
+      document.querySelector("#cost").textContent = money(data.cost_usd);
+      document.querySelector("#tokens").textContent =
+        `${data.input_tokens} input tokens, ${data.output_tokens} output tokens. Cost uses Claude Haiku rates, $1 per million input and $5 per million output.`;
+      const dropped = data.dropped_summaries || [];
+      document.querySelector("#dropped-count").textContent = data.dropped
+        ? `${data.dropped} ${data.dropped === 1 ? "search had" : "searches had"} a summary removed.`
+        : "No summaries have been removed.";
+      const searches = document.querySelector("#searches");
+      const clicks = document.querySelector("#clicks");
+      function answerLabel(mode) {
+        if (mode === "model") return "Summary";
+        if (mode === "dropped") return "Dropped";
+        return "Sources only";
+      }
+      paintSearchList(data);
+      searches.replaceChildren(table(data.recent_searches, [
+        { label: "When", value: (row) => when(row.asked_at) },
+        { label: "Question", value: (row) => row.question, href: (row) => row.answer_path || "" },
+        { label: "Places", value: (row) => String(row.places) },
+        { label: "Answer", value: (row) => answerLabel(row.answer_mode) },
+        { label: "Cost", value: (row) => row.cost_usd == null ? "" : money(row.cost_usd) },
+      ]));
+      document.querySelector("#dropped").replaceChildren(table(dropped, [
+        { label: "When", value: (row) => when(row.asked_at) },
+        { label: "Question", value: (row) => row.question, href: (row) => row.answer_path || "" },
+        { label: "Places", value: (row) => String(row.places) },
+        { label: "Reason", value: (row) => row.drop_reason },
+      ]));
+      clicks.replaceChildren(table(data.recent_clicks, [
+        { label: "When", value: (row) => when(row.clicked_at) },
+        { label: "From", value: (row) => row.source },
+        { label: "Link", value: (row) => row.label || row.url, href: (row) => row.url },
+        { label: "Question", value: (row) => row.question },
+      ]));
+      gateEl.hidden = true;
+      reportEl.hidden = false;
+    }
+
+    async function loadReport() {
+      closeSearchChoices();
+      closeClearConfirm();
+      const params = new URLSearchParams({
+        page: String(searchState.page),
+        limit: String(searchState.limit),
+      });
+      const response = await fetch(`/api/admin/overview?${params}`);
+      if (response.status === 401) return false;
+      const data = await response.json();
+      if (!response.ok) {
+        searchCountLine.textContent = typeof data.detail === "string" ? data.detail : "That list is not available.";
+        return false;
+      }
+      if (data.search_pages && searchState.page > data.search_pages) {
+        writeSearchState({ ...searchState, page: data.search_pages }, true);
+        return loadReport();
+      }
+      paint(data);
+      const check = await readCheck();
+      if (check) {
+        paintCheck(check);
+        if (check.syncing) {
+          stopWatch();
+          sawRunning = true;
+          watchStarted = Date.now();
+          scheduleWatch();
+        }
+      }
+      return true;
+    }
+
+    function turnSearchPage(page) {
+      writeSearchState({ ...searchState, page });
+      loadReport().then(() => {
+        document.querySelector("#searches-title").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    searchLimitButton.addEventListener("click", () => {
+      closeSearchChoices();
+      closeClearConfirm();
+      searchLimitChoices.replaceChildren();
+      for (const value of SEARCH_LIMITS) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = `${value} at a time`;
+        button.setAttribute("aria-pressed", value === searchState.limit ? "true" : "false");
+        button.addEventListener("click", () => {
+          closeSearchChoices();
+          if (searchState.limit !== value) {
+            writeSearchState({ limit: value, page: 1 });
+            loadReport();
+          }
+          searchLimitButton.focus();
+        });
+        searchLimitChoices.append(button);
+      }
+      searchLimitButton.hidden = true;
+      searchLimitChoices.hidden = false;
+      searchLimitButton.setAttribute("aria-expanded", "true");
+      searchLimitChoices.querySelector('[aria-pressed="true"]')?.focus();
+    });
+    searchPrev.addEventListener("click", () => {
+      if (searchState.page <= 1) return;
+      turnSearchPage(searchState.page - 1);
+    });
+    searchNext.addEventListener("click", () => {
+      turnSearchPage(searchState.page + 1);
+    });
+    searchClear.addEventListener("click", () => {
+      closeSearchChoices();
+      searchClear.hidden = true;
+      searchClearConfirm.hidden = false;
+      searchClearYes.focus();
+    });
+    searchClearNo.addEventListener("click", () => {
+      closeClearConfirm();
+      searchClear.focus();
+    });
+    searchClearYes.addEventListener("click", async () => {
+      searchClearYes.disabled = true;
+      const response = await fetch("/api/admin/searches/clear", { method: "POST" });
+      searchClearYes.disabled = false;
+      if (response.status === 401) {
+        reportEl.hidden = true;
+        gateEl.hidden = false;
+        return;
+      }
+      if (!response.ok) {
+        searchCountLine.textContent = "The list could not be cleared.";
+        return;
+      }
+      writeSearchState({ ...searchState, page: 1 }, true);
+      await loadReport();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeSearchChoices();
+      closeClearConfirm();
+    });
+    document.addEventListener("click", (event) => {
+      if (document.querySelector("#search-scope").contains(event.target)) return;
+      closeSearchChoices();
+      closeClearConfirm();
+    });
+    window.addEventListener("popstate", () => {
+      searchState = readSearchState();
+      loadReport();
+    });
+
+    checkButton.addEventListener("click", async () => {
+      checkButton.disabled = true;
+      checkButton.textContent = "Checking…";
+      checkStatus.textContent = "Checking the podcast feeds.";
+      sawRunning = false;
+      watchStarted = Date.now();
+      stopWatch();
+      const response = await fetch("/api/admin/sync", { method: "POST" });
+      if (response.status === 401) {
+        reportEl.hidden = true;
+        gateEl.hidden = false;
+        return;
+      }
+      if (!response.ok) {
+        checkButton.disabled = false;
+        checkButton.textContent = "Check for new items";
+        checkStatus.textContent = "The check did not start. Try again.";
+        return;
+      }
+      const body = await response.json();
+      if (!body.started) checkStatus.textContent = body.reason || "A check is already running.";
+      scheduleWatch();
+    });
+
+    gateEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: passwordEl.value }),
+      });
+      if (!response.ok) {
+        errorEl.hidden = false;
+        errorEl.textContent = response.status === 404
+          ? "Admin is not configured."
+          : "That password is not right.";
+        return;
+      }
+      await loadReport();
+    });
+
+    loadReport();
+  </script>
+</body>
+</html>

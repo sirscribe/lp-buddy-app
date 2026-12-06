@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (/^\/a\/(?!\d+$)[^/]+$/.test(location.pathname)) document.documentElement.classList.add("is-public-share");
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LP Buddy</title>
+  <meta name="description" content="Search Live Free episodes and weekend sermons from Lakepointe Church.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LP Buddy">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LP Buddy">
+  <meta property="og:title" content="LP Buddy">
+  <meta property="og:description" content="Search Live Free episodes and weekend sermons from Lakepointe Church.">
+  <meta property="og:url" content="__ORIGIN__/">
+  <meta property="og:image" content="__ORIGIN__/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LP Buddy">
+  <meta name="twitter:description" content="Search Live Free episodes and weekend sermons from Lakepointe Church.">
+  <meta name="twitter:image" content="__ORIGIN__/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f7f7;
+      --ink: #141414;
+      --margin: #595959;
+      --quiet: #767676;
+      --rule: #d9d9d9;
+      --field: #e4e4e4;
+      --sheet: #ffffff;
+      --charcoal: #1c1c1c;
+      --mast-ink: #f3f3f3;
+      --mast-muted: #d2d2d2;
+      --ember: #f04b28;
+      --mic: #3c92a2;
+      --hit: #f7eba8;
+      --ember-hot: #ff5a36;
+      --wash: #fde8e4;
+      --danger: #7a2418;
+      --font-ui: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      --font-reading: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #c4c4c4 var(--page); }
+    ::selection { background: var(--wash); color: var(--ink); }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.55;
+      caret-color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .sheet {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .mast {
+      background: var(--sheet);
+      color: var(--ink);
+    }
+    .mast .sheet { padding-top: 28px; padding-bottom: 32px; }
+    .mast h1 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .mast h1 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .mast h1 a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+    .mast-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .mast-admin {
+      flex: 0 0 auto;
+      color: var(--margin);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .mast-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px 18px;
+    }
+    .mast-admin:hover,
+    .mast-admin:focus-visible,
+    .mast-admin[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .imprint {
+      margin: 14px 0 0;
+      color: var(--margin);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .imprint a {
+      color: inherit;
+      text-underline-offset: 0.16em;
+    }
+    .imprint a:hover { color: var(--ink); }
+    .explore-band {
+      background: var(--charcoal);
+      color: var(--mast-ink);
+    }
+    .explore-band .catalog,
+    .explore-band .more,
+    .explore-band #headword,
+    .explore-band .scope button,
+    .explore-band .scope .recent,
+    .explore-band .scope .recent input {
+      color: var(--mast-ink);
+    }
+    .explore-band .scope,
+    .explore-band .pending,
+    .explore-band .summary-gap,
+    .explore-band .share {
+      color: var(--mast-muted);
+    }
+    .explore-band .share:hover,
+    .explore-band .share:focus-visible {
+      color: var(--mast-ink);
+    }
+    .explore-band .scope .recent input { border-bottom-color: var(--mast-muted); }
+    .explore-band .summary-gap { border-left-color: #5c5c5c; }
+    .explore-band .error { color: #ffb4a8; }
+    .explore-band .result .source { color: var(--ink); }
+    .search-sheet { padding-top: 32px; padding-bottom: 72px; }
+    .explore,
+    #week-title {
+      color: var(--ember);
+      font-size: 1.5em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .explore {
+      margin: 4px 0 0;
+      text-wrap: balance;
+    }
+    .catalog {
+      margin: 12px 0 0;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .lookup {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+      padding: 8px 8px 8px 22px;
+      background: var(--sheet);
+      border-radius: 0;
+    }
+    .lookup[hidden] { display: none; }
+    .lookup:focus-within {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px;
+    }
+    .lookup textarea {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      resize: none;
+      overflow: hidden;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-reading);
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.45;
+      field-sizing: content;
+      min-height: 1.45em;
+    }
+    .lookup textarea::placeholder {
+      color: var(--quiet);
+      font-family: var(--font-ui);
+      font-style: normal;
+      font-size: 1em;
+    }
+    .lookup textarea:focus-visible,
+    .lookup input:focus-visible { outline: none; }
+    .lookup input {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-reading);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+    .lookup input::placeholder {
+      color: var(--quiet);
+      font-family: var(--font-ui);
+      font-style: normal;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px;
+    }
+    .lookup button,
+    .fix button {
+      border: 0;
+      border-radius: 0;
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 18px;
+      cursor: pointer;
+    }
+    .fix button {
+      background: var(--ember);
+      color: var(--ink);
+    }
+    .fix button:hover { background: var(--ember-hot); }
+    .lookup button {
+      background: var(--ember);
+      color: var(--ink);
+    }
+    .lookup button:hover {
+      background: var(--ember-hot);
+      color: var(--ink);
+    }
+    .lookup button:focus-visible { outline: none; }
+    .lookup button:disabled {
+      background: #e6e6e6;
+      color: var(--margin);
+      cursor: wait;
+    }
+    .error {
+      margin: 16px 0 0;
+      color: var(--danger);
+      font-size: 0.9375rem;
+    }
+    .error[hidden] { display: none; }
+    .result { margin-top: 40px; }
+    .result[hidden] { display: none; }
+    .result.is-open {
+      animation: open-leaf 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes open-leaf {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    .result-title {
+      margin: 0;
+      max-width: 20ch;
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .share {
+      margin-left: 0.75rem;
+      color: var(--margin);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.3;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      vertical-align: baseline;
+    }
+    .share:hover,
+    .share:focus-visible { text-decoration-color: var(--ember); }
+    .share[hidden] { display: none; }
+    html.is-public-share .explore,
+    html.is-public-share #catalog,
+    html.is-public-share #gate,
+    html.is-public-share #ask-form,
+    html.is-public-share #scope,
+    html.is-public-share #more-places,
+    html.is-public-share #share,
+    html.is-public-share #week { display: none; }
+    .pending {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 0;
+      color: var(--margin);
+      font-size: 0.9375rem;
+    }
+    .pending[hidden] { display: none; }
+    .pending-mark {
+      width: 3px;
+      height: 1.15em;
+      background: var(--ember);
+      transform-origin: center;
+      animation: pending-pulse 1s ease-in-out infinite;
+    }
+    @keyframes pending-pulse {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .note {
+      margin: 22px 0 0;
+      padding: 16px 20px 16px 18px;
+      border-left: 3px solid var(--ember);
+      max-width: 68ch;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-reading);
+      font-size: 1.1875rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .note:empty { display: none; }
+    .summary-gap {
+      margin: 22px 0 0 0.35rem;
+      padding: 2px 0 2px 16px;
+      border-left: 3px solid var(--rule);
+      max-width: 68ch;
+      color: var(--ink);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+    .summary-gap[hidden] { display: none; }
+    .note a {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.16em;
+    }
+    .note a:hover { color: var(--ember); }
+    .sources {
+      margin: 36px 0 4px;
+      color: var(--ember);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sources[hidden] { display: none; }
+    .scope {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 12px 0 0;
+      color: var(--margin);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .scope[hidden] { display: none; }
+    .scope-count { font-variant-numeric: tabular-nums; }
+    .scope-sep { margin: 0 0.55em; }
+    .scope button {
+      min-height: 44px;
+      margin: 0;
+      padding: 10px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .scope button:hover,
+    .scope button:focus-visible,
+    .scope button[aria-pressed="true"] {
+      text-decoration-color: var(--ember);
+    }
+    .scope .choices {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 16px;
+    }
+    .scope .choices[hidden] { display: none; }
+    .scope .recent {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 4px;
+      color: var(--ink);
+    }
+    .scope .recent input {
+      width: 3.25rem;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    #more-places { margin-top: 8px; }
+    mark.hit {
+      background: var(--hit);
+      color: inherit;
+      padding: 0 0.08em;
+    }
+    .entries {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 56px;
+      margin-top: 28px;
+    }
+    .entries:empty { display: none; }
+    .result .entries {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .result .source {
+      background: var(--sheet);
+      padding: 20px 22px 8px;
+    }
+    .result .source-head h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .result .source-head h3 a,
+    .edition-head h3 a {
+      display: grid;
+      grid-template-columns: 1.15em minmax(0, 1fr);
+      column-gap: 0.4em;
+      align-items: start;
+      color: inherit;
+      text-decoration: none;
+    }
+    .result .source-head h3 a:hover .title,
+    .result .source-head h3 a:focus-visible .title {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+    .result .places { margin-top: 14px; }
+    .result .passage {
+      margin: 0;
+      padding: 14px 0 12px;
+      border-top: 1px solid var(--rule);
+      background: transparent;
+    }
+    .result .who {
+      margin: 0 0 4px;
+      color: var(--margin);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .result .excerpt-wrap blockquote { display: none; }
+    .result .passage.is-open .excerpt-wrap blockquote,
+    .result .passage.is-short .excerpt-wrap blockquote { display: block; }
+    .result .passage blockquote,
+    .result button.excerpt {
+      max-width: 68ch;
+    }
+    .result button.excerpt {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-reading);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.65;
+      text-align: start;
+      text-transform: none;
+      cursor: pointer;
+    }
+    .result button.excerpt[hidden] { display: none; }
+    .result .passage.is-clipped:not(.is-open) button.excerpt {
+      max-height: calc(1.65em * 3.85);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 74%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0, #000 74%, transparent 100%);
+    }
+    .result button.excerpt.is-less {
+      display: inline-flex;
+      align-items: center;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      min-height: 44px;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+    .result button.excerpt.is-less:hover { text-decoration-thickness: 3px; }
+    .result .watch { margin: 2px 0 0; }
+    .result .watch a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration-color: var(--ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+    .result .watch a:hover,
+    .result .watch a:focus-visible { text-decoration-color: var(--ember); }
+    .passage {
+      display: grid;
+      grid-template-columns: 4.75rem 1fr;
+      gap: 2px 14px;
+      margin: 0 0 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .loc {
+      margin: 0;
+      padding-top: 0.2em;
+      color: var(--margin);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    a.loc:hover,
+    a.loc:focus-visible { color: var(--ember); }
+    .week a.loc,
+    .result a.loc {
+      align-self: start;
+      justify-self: start;
+      width: max-content;
+      margin-top: 0.2em;
+      padding: 0.04em 0.2em;
+      color: var(--ember);
+    }
+    .week a.loc:hover,
+    .week a.loc:focus-visible,
+    .result a.loc:hover,
+    .result a.loc:focus-visible {
+      background: var(--wash);
+      color: var(--ember);
+    }
+    .passage blockquote {
+      margin: 0;
+      font-family: var(--font-reading);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .passage .line {
+      margin: 0;
+      font-family: var(--font-reading);
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+    .passage .line a {
+      text-decoration-color: var(--ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+    .passage .line a:hover,
+    .passage .line a:focus-visible { text-decoration-color: var(--ember); }
+    .week .passage .line {
+      font-family: var(--font-ui);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .ref {
+      margin: 8px 0 0;
+      color: var(--margin);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+    .ref a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration-color: var(--ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+    .ref a:hover,
+    .ref a:focus-visible { text-decoration-color: var(--ember); }
+    .edition { margin-top: 28px; }
+    .week .edition {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+    }
+    .week .edition:first-child { margin-top: 20px; }
+    .week .passage { margin-bottom: 12px; }
+    .edition .entries { margin-top: 16px; }
+    .edition-actions { display: flex; flex-wrap: wrap; column-gap: 18px; margin: 0; }
+    .edition-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+    .edition-actions a:hover { text-decoration-thickness: 3px; }
+    .passage.is-rest { display: none; }
+    .edition.is-open .passage.is-rest { display: grid; }
+    .more {
+      margin: 2px 0 0;
+      padding: 8px 0;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+    .more:hover { text-decoration-thickness: 3px; }
+    #week-title { margin: 0 0 8px; }
+    .edition-head h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .result .source-head h3 a .mark,
+    .edition-head h3 a .mark {
+      margin: 0.12em 0 0;
+    }
+    .result .source-head h3 .title,
+    .edition-head h3 .title {
+      text-wrap: balance;
+    }
+    .edition-head h3 a:hover .title,
+    .edition-head h3 a:focus-visible .title {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+    .mark {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      margin: 0 0.4em 0 0;
+      vertical-align: -0.18em;
+      overflow: visible;
+    }
+    .mark path {
+      fill: none;
+      stroke: var(--ember);
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mark-live path { stroke: var(--mic); }
+    .meta {
+      margin: 8px 0 0;
+      color: var(--margin);
+      font-size: 0.875rem;
+    }
+    .show {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .week { border-top: 2px solid var(--ink); }
+    .week .sheet { padding-top: 28px; padding-bottom: 72px; }
+    .colophon {
+      margin: 48px 0 0;
+      color: var(--margin);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .week[hidden] { display: none; }
+    .fix {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fix input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 8px 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+    }
+    .fix button { background: transparent; }
+    .fix button:hover { background: var(--wash); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .result.is-open { animation: none; }
+      .pending-mark { animation: none; opacity: 1; transform: none; }
+    }
+    @media (min-width: 721px) {
+      .week .entries { grid-template-columns: 1fr 1fr; }
+      .week .passage:nth-child(even) { grid-template-columns: 1fr 4.75rem; }
+      .week .passage:nth-child(even) .loc {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: end;
+        padding-top: 0.35em;
+      }
+      .week .passage:nth-child(even) a.loc {
+        justify-self: end;
+        margin-top: 0.28em;
+        padding-top: 0.04em;
+      }
+      .week .passage:nth-child(even) > div { grid-column: 1; grid-row: 1; }
+    }
+    @media (max-width: 720px) {
+      .sheet { padding-left: 18px; padding-right: 18px; }
+      .search-sheet { padding-bottom: 56px; }
+      .week .sheet { padding-top: 24px; padding-bottom: 56px; }
+      .lookup { grid-template-columns: 1fr; gap: 14px; }
+      .lookup button { width: 100%; }
+      .fix { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="sheet">
+      <div class="mast-top">
+        <h1><a href="/" id="home">LP Buddy</a></h1>
+        <nav class="mast-links" aria-label="Site">
+          <a class="mast-admin" href="/" aria-current="page">Search</a>
+          <a class="mast-admin" href="/browse">Browse</a>
+          <a class="mast-admin" href="/admin">Admin</a>
+        </nav>
+      </div>
+      <p class="imprint">A private proof of concept for searching Live Free and sermons from Lakepointe Church in Rockwall, Texas. Catalog starts with content from January 1, 2025 onwards. The church has not been asked for permission, and none has been given. What the speakers say is their own view. Only Scripture is God-breathed and authoritative.</p>
+      <p class="imprint">Please send any feedback or issues you have while using this tool to <a href="mailto:stephen@heykam.com">stephen@heykam.com</a>.</p>
+    </div>
+  </header>
+  <main>
+    <section class="explore-band">
+    <div class="sheet search-sheet">
+      <h2 class="explore">Search the podcast &amp; sermons</h2>
+      <p class="catalog" id="catalog">Loading the archive…</p>
+      <form class="lookup" id="gate" hidden>
+        <label class="visually-hidden" for="access-code">Access code</label>
+        <input id="access-code" name="code" type="password" autocomplete="current-password" placeholder="Access code" required>
+        <button type="submit">Enter</button>
+      </form>
+      <form class="lookup" id="ask-form">
+        <label class="visually-hidden" for="question">Search</label>
+        <textarea id="question" name="question" rows="1" placeholder="I'm looking for..."></textarea>
+        <button type="submit" id="submit">Search</button>
+      </form>
+
+      <p class="error" id="error" hidden></p>
+
+      <section class="result" id="result" hidden aria-labelledby="headword">
+        <h2 class="result-title" aria-labelledby="headword">
+          <span id="headword"></span><a class="share" id="share" hidden>Share this answer</a>
+        </h2>
+        <p class="pending" id="pending" hidden><span class="pending-mark" aria-hidden="true"></span>Thinking about it</p>
+        <div class="scope" id="scope" hidden>
+          <span class="scope-count" id="places-count" aria-live="polite"></span>
+          <span class="scope-sep" aria-hidden="true">·</span>
+          <button type="button" class="scope-phrase" id="show-phrase" aria-expanded="false" aria-controls="show-choices"></button>
+          <span class="choices" id="show-choices" hidden role="group" aria-label="Show"></span>
+          <span class="scope-sep" aria-hidden="true">·</span>
+          <button type="button" class="scope-phrase" id="time-phrase" aria-expanded="false" aria-controls="time-choices"></button>
+          <span class="choices" id="time-choices" hidden role="group" aria-label="Time"></span>
+        </div>
+        <p class="note" id="answer"></p>
+        <p class="summary-gap" id="summary-gap" hidden></p>
+        <h3 class="sources" id="sources" hidden>Sources</h3>
+        <div class="entries" id="citations"></div>
+        <button type="button" class="more" id="more-places" hidden>More places</button>
+      </section>
+    </div>
+    </section>
+
+    <section class="week" id="week" hidden aria-labelledby="week-title">
+      <div class="sheet">
+        <h2 id="week-title">What&apos;s New This Week</h2>
+        <div id="recent"></div>
+        <p class="colophon" id="status">Loading the archive…</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const statusEl = document.querySelector("#status");
+    const catalogEl = document.querySelector("#catalog");
+    const errorEl = document.querySelector("#error");
+    const answerEl = document.querySelector("#answer");
+    const summaryGapEl = document.querySelector("#summary-gap");
+    const pendingEl = document.querySelector("#pending");
+    const sourcesEl = document.querySelector("#sources");
+    const citationsEl = document.querySelector("#citations");
+    const questionEl = document.querySelector("#question");
+    const submitEl = document.querySelector("#submit");
+    const recentEl = document.querySelector("#recent");
+    const resultEl = document.querySelector("#result");
+    const headwordEl = document.querySelector("#headword");
+    const shareEl = document.querySelector("#share");
+    const sharedAnswerKey = (location.pathname.match(/^\/a\/([^/]+)$/) || [])[1] || "";
+    const legacyShare = /^[1-9]\d*$/.test(sharedAnswerKey);
+    const publicShare = Boolean(sharedAnswerKey) && !legacyShare;
+    const formEl = document.querySelector("#ask-form");
+    const gateEl = document.querySelector("#gate");
+    const accessCodeEl = document.querySelector("#access-code");
+    const weekEl = document.querySelector("#week");
+    const scopeEl = document.querySelector("#scope");
+    const placesCountEl = document.querySelector("#places-count");
+    const showPhraseEl = document.querySelector("#show-phrase");
+    const timePhraseEl = document.querySelector("#time-phrase");
+    const showChoicesEl = document.querySelector("#show-choices");
+    const timeChoicesEl = document.querySelector("#time-choices");
+    const morePlacesEl = document.querySelector("#more-places");
+    let seenIndexed = null;
+    let recentKey = "";
+    let asked = "";
+    let searchToken = 0;
+    let scopeShow = "all";
+    let scopeTime = "all";
+    let fromYear = null;
+    let years = [];
+    let places = 0;
+    let shown = 0;
+    let hasMore = false;
+    const STOP = new Set("a an the and or of to in on for what are you looking do they say says said about how why is it that this with from be was were we i me my your their them his her its as at by if so not just have has had having mention mentions mentioned talk talks talked talking discuss discusses discussed tell tells told does did can will would could should there here when where who which been being into over than then also very really some any all our out got get but".split(" "));
+
+    function escapeRegExp(value) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function searchTerms(question) {
+      const words = question.toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
+      return [...new Set(words.filter((word) => (word.length >= 3 || /\d/.test(word)) && !STOP.has(word)))];
+    }
+
+    function appendHighlighted(element, text, question) {
+      const terms = searchTerms(question);
+      if (!text) return;
+      if (!terms.length) {
+        element.append(document.createTextNode(text));
+        return;
+      }
+      const pattern = new RegExp(`\\b(?:${terms.map(escapeRegExp).join("|")})\\b`, "gi");
+      let last = 0;
+      for (const match of text.matchAll(pattern)) {
+        if (match.index > last) element.append(document.createTextNode(text.slice(last, match.index)));
+        const mark = document.createElement("mark");
+        mark.className = "hit";
+        mark.textContent = match[0];
+        element.append(mark);
+        last = match.index + match[0].length;
+      }
+      if (last < text.length) element.append(document.createTextNode(text.slice(last)));
+    }
+
+    function fillHighlighted(element, text, question) {
+      element.replaceChildren();
+      appendHighlighted(element, text, question);
+    }
+
+    function fillAnswer(element, text, question, citations) {
+      element.replaceChildren();
+      if (!text) return;
+      const pool = new Map();
+      for (const cite of citations) {
+        if (!cite.timestamp || !cite.youtube_url) continue;
+        if (!pool.has(cite.timestamp)) pool.set(cite.timestamp, []);
+        pool.get(cite.timestamp).push(cite);
+      }
+      const used = new Map();
+      const stamp = /\b\d{1,2}:\d{2}(?::\d{2})?\b/g;
+      let last = 0;
+      for (const match of text.matchAll(stamp)) {
+        if (match.index > last) appendHighlighted(element, text.slice(last, match.index), question);
+        const label = match[0];
+        const matches = pool.get(label) || [];
+        const index = used.get(label) || 0;
+        const cite = matches[Math.min(index, matches.length - 1)];
+        if (cite) {
+          used.set(label, index + 1);
+          const link = document.createElement("a");
+          link.href = cite.youtube_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = label;
+          element.append(link);
+        } else {
+          appendHighlighted(element, label, question);
+        }
+        last = match.index + label.length;
+      }
+      if (last < text.length) appendHighlighted(element, text.slice(last), question);
+    }
+
+    function showLabel(show) {
+      return show === "live_free" ? "Live Free" : "Sermon";
+    }
+
+    function kindMark(show) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", show === "live_free" ? "mark mark-live" : "mark");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const paths = show === "live_free"
+        ? [
+            "M9.2 11.2V6a2.8 2.8 0 0 1 5.6 0v5.2a2.8 2.8 0 0 1-5.6 0z",
+            "M10.4 7.2h3.2M10.4 9.2h3.2",
+            "M6.8 11a5.2 5.2 0 0 1 10.4 0",
+            "M12 16.2v2.8M8.4 19h7.2",
+          ]
+        : [
+            "M3 5.6h6.1A2.9 2.9 0 0 1 12 8.5v11.2A2.9 2.9 0 0 0 9.1 16.8H3z",
+            "M21 5.6h-6.1A2.9 2.9 0 0 0 12 8.5v11.2a2.9 2.9 0 0 1 2.9-2.9H21z",
+          ];
+      for (const d of paths) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.append(path);
+      }
+      return svg;
+    }
+
+    function fillTitle(heading, title, href, show) {
+      const mark = kindMark(show);
+      if (!href) {
+        heading.append(mark, document.createTextNode(title));
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      const label = document.createElement("span");
+      label.className = "title";
+      label.textContent = title;
+      link.append(mark, label);
+      heading.append(link);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    }
+
+    function formatDuration(seconds) {
+      if (!seconds) return "";
+      const minutes = Math.round(seconds / 60);
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours} hr ${remainder} min` : `${hours} hr`;
+    }
+
+    function peopleLine(episode) {
+      if (episode.preacher) return episode.preacher;
+      return (episode.participants || []).filter(Boolean).join(", ");
+    }
+
+    function fitField() {
+      questionEl.style.height = "auto";
+      questionEl.style.height = `${questionEl.scrollHeight}px`;
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    async function refreshStatus() {
+      const response = await fetch("/api/status");
+      const data = await response.json();
+      const parts = [
+        `${data.indexed} indexed`,
+        `${data.sermons} sermons`,
+        `${data.live_free} Live Free`,
+      ];
+      if (data.unmatched) parts.push(`${data.unmatched} unmatched`);
+      if (data.errors) parts.push(`${data.errors} errors`);
+      statusEl.textContent = data.syncing ? "Indexing" : parts.join(" · ");
+      if (catalogEl.dataset.ready !== "true") {
+        const liveTotal = data.live_free_total ?? data.live_free;
+        const sermonTotal = data.sermons_total ?? data.sermons;
+        const updated = formatDate(data.last_sync_at);
+        catalogEl.textContent = `Use the field below to search the catalog. It currently includes ${data.live_free} of ${liveTotal} Live Free episodes and ${data.sermons} of ${sermonTotal} Lakepointe Church sermons.${updated ? ` Last updated ${updated}.` : ""}`;
+        catalogEl.dataset.ready = "true";
+      }
+      if (seenIndexed !== data.indexed) {
+        seenIndexed = data.indexed;
+        refreshLatest();
+      }
+      return data;
+    }
+
+    function locationLink(href, timestamp, label) {
+      if (!href) {
+        const span = document.createElement("span");
+        span.className = "loc";
+        span.textContent = timestamp;
+        return span;
+      }
+      const link = document.createElement("a");
+      link.className = "loc";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = timestamp;
+      link.setAttribute("aria-label", label);
+      return link;
+    }
+
+    function renderChapter(chapter, episode) {
+      const item = document.createElement("article");
+      item.className = "passage";
+      const href = chapter.youtube_url || episode.youtube_url;
+      item.append(locationLink(href, chapter.timestamp, `${chapter.title}, ${chapter.timestamp}`));
+      const body = document.createElement("div");
+      const line = document.createElement("p");
+      line.className = "line";
+      if (href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = chapter.title;
+        line.append(link);
+      } else {
+        line.textContent = chapter.title;
+      }
+      body.append(line);
+      item.append(body);
+      return item;
+    }
+
+    function renderEdition(episode) {
+      const previewCount = 4;
+      const chapters = episode.chapters || [];
+      const section = document.createElement("section");
+      section.className = "edition";
+      const title = episode.title || showLabel(episode.show);
+      const head = document.createElement("header");
+      head.className = "edition-head";
+      const heading = document.createElement("h3");
+      heading.id = `episode-${episode.id}`;
+      section.setAttribute("aria-labelledby", heading.id);
+      fillTitle(heading, title, episode.youtube_url, episode.show);
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      const label = document.createElement("span");
+      label.className = "show";
+      label.textContent = showLabel(episode.show);
+      meta.append(label);
+      const details = [formatDate(episode.published_at), formatDuration(episode.duration_sec), peopleLine(episode)]
+        .filter(Boolean);
+      if (details.length) meta.append(document.createTextNode(` · ${details.join(" · ")}`));
+      const actions = document.createElement("p");
+      actions.className = "edition-actions";
+      if (episode.youtube_url) {
+        const watch = document.createElement("a");
+        watch.href = episode.youtube_url;
+        watch.target = "_blank";
+        watch.rel = "noopener noreferrer";
+        watch.textContent = "Watch";
+        actions.append(watch);
+      }
+      const transcript = document.createElement("a");
+      transcript.href = `/t/${encodeURIComponent(episode.id)}`;
+      transcript.textContent = "Transcript";
+      actions.append(transcript);
+      head.append(heading, meta, actions);
+      section.append(head);
+
+      const list = document.createElement("div");
+      list.className = "entries";
+      const rows = chapters.length ? chapters : (episode.youtube_url ? [{
+        title: episode.show === "sermon" ? "Watch the sermon" : "Watch the episode",
+        timestamp: "0:00",
+        youtube_url: episode.youtube_url,
+      }] : []);
+      rows.forEach((chapter, index) => {
+        const item = renderChapter(chapter, episode);
+        if (chapters.length > previewCount && index >= previewCount) item.classList.add("is-rest");
+        list.append(item);
+      });
+      if (list.childElementCount) section.append(list);
+      const hiddenCount = Math.max(0, chapters.length - previewCount);
+      if (hiddenCount) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "more";
+        more.setAttribute("aria-expanded", "false");
+        const moreLabel = `Show ${hiddenCount} more section${hiddenCount === 1 ? "" : "s"}`;
+        more.textContent = moreLabel;
+        more.addEventListener("click", () => {
+          const open = section.classList.toggle("is-open");
+          more.setAttribute("aria-expanded", open ? "true" : "false");
+          more.textContent = open ? "Show fewer sections" : moreLabel;
+        });
+        section.append(more);
+      }
+      return section;
+    }
+
+    function renderRecent(episodes) {
+      recentEl.replaceChildren();
+      if (!episodes.length) {
+        weekEl.hidden = true;
+        return;
+      }
+      for (const episode of episodes) recentEl.append(renderEdition(episode));
+      weekEl.hidden = false;
+    }
+
+    async function refreshLatest() {
+      try {
+        const response = await fetch("/api/recent");
+        if (!response.ok) {
+          weekEl.hidden = true;
+          return;
+        }
+        const data = await response.json();
+        const episodes = data.episodes || [];
+        const key = episodes.map((episode) => `${episode.id}:${(episode.chapters || []).length}`).join("|");
+        if (key === recentKey) return;
+        recentKey = key;
+        renderRecent(episodes);
+      } catch (err) {
+        weekEl.hidden = true;
+      }
+    }
+
+    function videoHome(url) {
+      if (!url) return "";
+      const cut = url.indexOf("&t=");
+      return cut === -1 ? url : url.slice(0, cut);
+    }
+
+    function renderSource(cite) {
+      const section = document.createElement("section");
+      section.className = "source";
+      section.dataset.episode = cite.episode_id;
+      const head = document.createElement("header");
+      head.className = "source-head";
+      const heading = document.createElement("h3");
+      fillTitle(heading, cite.episode_title, videoHome(cite.youtube_url), cite.show);
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      const label = document.createElement("span");
+      label.className = "show";
+      label.textContent = showLabel(cite.show);
+      meta.append(label);
+      const people = (cite.participants || []).filter(Boolean).join(", ");
+      const details = [formatDate(cite.published_at), people].filter(Boolean);
+      if (details.length) meta.append(document.createTextNode(` · ${details.join(" · ")}`));
+      head.append(heading, meta);
+      const places = document.createElement("div");
+      places.className = "places";
+      section.append(head, places);
+      return section;
+    }
+
+    function fitExcerpt(passage) {
+      if (passage.classList.contains("is-open")) return;
+      const toggle = passage.querySelector("button.excerpt");
+      if (!toggle || toggle.classList.contains("is-less")) return;
+      passage.classList.add("is-clipped");
+      passage.classList.remove("is-short");
+      toggle.hidden = false;
+      const overflows = toggle.scrollHeight > toggle.clientHeight + 2;
+      if (!overflows) {
+        passage.classList.remove("is-clipped");
+        passage.classList.add("is-short");
+        toggle.hidden = true;
+        toggle.removeAttribute("aria-expanded");
+        return;
+      }
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    function renderPlace(cite) {
+      const card = document.createElement("article");
+      card.className = "passage is-clipped";
+      const label = !cite.youtube_url
+        ? cite.timestamp
+        : cite.relocated
+          ? `Watch ${cite.episode_title} from the start`
+          : `Watch ${cite.episode_title} at ${cite.timestamp}`;
+      card.append(locationLink(cite.youtube_url, cite.timestamp, label));
+      const body = document.createElement("div");
+      const who = cite.speaker || "";
+      if (who) {
+        const speaker = document.createElement("p");
+        speaker.className = "who";
+        speaker.textContent = who;
+        body.append(speaker);
+      }
+      const quote = document.createElement("blockquote");
+      fillHighlighted(quote, cite.text, asked);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "excerpt";
+      fillHighlighted(toggle, cite.text, asked);
+      toggle.setAttribute("aria-expanded", "false");
+      const wrap = document.createElement("div");
+      wrap.className = "excerpt-wrap";
+      wrap.append(quote, toggle);
+      body.append(wrap);
+      toggle.addEventListener("click", () => {
+        if (card.classList.contains("is-short")) return;
+        const open = !card.classList.contains("is-open");
+        card.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          toggle.classList.add("is-less");
+          toggle.textContent = "Show less";
+        } else {
+          toggle.classList.remove("is-less");
+          fillHighlighted(toggle, quote.textContent, asked);
+          fitExcerpt(card);
+        }
+      });
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a, button, input, form")) return;
+        if (card.classList.contains("is-short") || card.classList.contains("is-open")) return;
+        toggle.click();
+      });
+      if (cite.youtube_url) {
+        const watch = document.createElement("p");
+        watch.className = "watch";
+        const link = document.createElement("a");
+        link.href = cite.youtube_url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = "View this on YouTube";
+        link.setAttribute(
+          "aria-label",
+          cite.relocated ? "View this on YouTube from the start" : `View this on YouTube at ${cite.timestamp}`,
+        );
+        watch.append(link);
+        body.append(watch);
+      }
+      if (cite.raw_label) {
+        const form = document.createElement("form");
+        form.className = "fix";
+        const input = document.createElement("input");
+        input.placeholder = `Correct ${cite.raw_label}`;
+        input.setAttribute("aria-label", `Correct name for ${cite.raw_label}`);
+        const button = document.createElement("button");
+        button.type = "submit";
+        button.textContent = "Save speaker";
+        form.append(input, button);
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const name = input.value.trim();
+          if (!name) return;
+          const saved = await fetch(`/api/episodes/${cite.episode_id}/speakers`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ raw_label: cite.raw_label, display_name: name }),
+          });
+          if (!saved.ok) return;
+          let whoEl = body.querySelector(".who");
+          if (!whoEl) {
+            whoEl = document.createElement("p");
+            whoEl.className = "who";
+            body.insertBefore(whoEl, body.firstChild);
+          }
+          whoEl.textContent = name;
+        });
+        body.append(form);
+      }
+      card.append(body);
+      return card;
+    }
+
+    function renderCitations(citations, append) {
+      if (!append) citationsEl.replaceChildren();
+      for (const cite of citations) {
+        let source = citationsEl.querySelector(`[data-episode="${CSS.escape(cite.episode_id)}"]`);
+        if (!source) {
+          source = renderSource(cite);
+          citationsEl.append(source);
+        }
+        const place = renderPlace(cite);
+        source.querySelector(".places").append(place);
+        fitExcerpt(place);
+      }
+    }
+
+    function placesLabel(count) {
+      if (!count) return "No places";
+      return count === 1 ? "1 place" : `${count} places`;
+    }
+
+    function showPhrase(value) {
+      if (value === "live_free") return "Live Free";
+      if (value === "sermon") return "Sermons";
+      return "Live Free and sermons";
+    }
+
+    function timePhrase(value) {
+      const relative = /^(\d+)([wm])$/.exec(value);
+      if (relative) {
+        const count = Number(relative[1]);
+        const unit = relative[2] === "w" ? "week" : "month";
+        return `Last ${count} ${unit}${count === 1 ? "" : "s"}`;
+      }
+      if (value === "week") return "This week";
+      if (value === "all") return fromYear ? `${fromYear} on` : "All";
+      return value;
+    }
+
+    function closeChoices() {
+      showChoicesEl.hidden = true;
+      timeChoicesEl.hidden = true;
+      showPhraseEl.hidden = false;
+      timePhraseEl.hidden = false;
+      showPhraseEl.setAttribute("aria-expanded", "false");
+      timePhraseEl.setAttribute("aria-expanded", "false");
+    }
+
+    function paintScope() {
+      placesCountEl.textContent = placesLabel(places);
+      showPhraseEl.textContent = showPhrase(scopeShow);
+      timePhraseEl.textContent = timePhrase(scopeTime);
+      const remaining = Math.max(0, places - shown);
+      morePlacesEl.hidden = !hasMore || remaining === 0;
+      morePlacesEl.textContent = remaining === 1 ? "1 more place" : `${remaining} more places`;
+      scopeEl.hidden = false;
+    }
+
+    function fillChoices(container, options, current, onChoose) {
+      container.replaceChildren();
+      for (const option of options) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = option.label;
+        const selected = option.value === current;
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+        button.addEventListener("click", () => onChoose(option.value));
+        container.append(button);
+      }
+    }
+
+    function openChoices(which) {
+      closeChoices();
+      if (which === "show") {
+        fillChoices(showChoicesEl, [
+          { value: "all", label: "All" },
+          { value: "live_free", label: "Live Free" },
+          { value: "sermon", label: "Sermons" },
+        ], scopeShow, chooseShow);
+        showPhraseEl.hidden = true;
+        showChoicesEl.hidden = false;
+        showPhraseEl.setAttribute("aria-expanded", "true");
+        showChoicesEl.querySelector('[aria-pressed="true"]')?.focus();
+        return;
+      }
+      const options = [
+        { value: "all", label: "All" },
+        { value: "week", label: "This week" },
+      ];
+      for (const year of [...years].sort((a, b) => b - a)) {
+        options.push({ value: String(year), label: String(year) });
+      }
+      fillChoices(timeChoicesEl, options, scopeTime, chooseTime);
+      timeChoicesEl.append(recentControl());
+      timePhraseEl.hidden = true;
+      timeChoicesEl.hidden = false;
+      timePhraseEl.setAttribute("aria-expanded", "true");
+      timeChoicesEl.querySelector('[aria-pressed="true"]')?.focus();
+    }
+
+    function recentControl() {
+      const relative = /^(\d+)([wm])$/.exec(scopeTime);
+      const wrap = document.createElement("span");
+      wrap.className = "recent";
+      const label = document.createElement("span");
+      label.textContent = "Last";
+      const count = document.createElement("input");
+      count.type = "number";
+      count.min = "1";
+      count.max = "120";
+      count.inputMode = "numeric";
+      count.setAttribute("aria-label", "How many");
+      count.value = relative ? relative[1] : "2";
+      const apply = (unit) => {
+        const amount = Number(count.value);
+        if (!Number.isInteger(amount) || amount < 1 || amount > 120) return;
+        chooseTime(`${amount}${unit}`);
+      };
+      count.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        apply(relative && relative[2] === "m" ? "m" : "w");
+      });
+      const weeks = document.createElement("button");
+      weeks.type = "button";
+      weeks.textContent = "weeks";
+      weeks.setAttribute("aria-pressed", relative && relative[2] === "w" ? "true" : "false");
+      weeks.addEventListener("click", () => apply("w"));
+      const months = document.createElement("button");
+      months.type = "button";
+      months.textContent = "months";
+      months.setAttribute("aria-pressed", relative && relative[2] === "m" ? "true" : "false");
+      months.addEventListener("click", () => apply("m"));
+      wrap.append(label, count, weeks, months);
+      return wrap;
+    }
+
+    function chooseShow(value) {
+      closeChoices();
+      if (value !== scopeShow) {
+        scopeShow = value;
+        showPhraseEl.textContent = showPhrase(scopeShow);
+        runSearch();
+      }
+      showPhraseEl.focus();
+    }
+
+    function chooseTime(value) {
+      closeChoices();
+      if (value !== scopeTime) {
+        scopeTime = value;
+        timePhraseEl.textContent = timePhrase(scopeTime);
+        runSearch();
+      }
+      timePhraseEl.focus();
+    }
+
+    function setShareLink(path, searchId) {
+      if (publicShare) {
+        shareEl.hidden = true;
+        return;
+      }
+      if (path) {
+        shareEl.href = path;
+        shareEl.dataset.ready = "1";
+        shareEl.hidden = false;
+        delete shareEl.dataset.searchId;
+        return;
+      }
+      if (searchId) {
+        shareEl.href = "#";
+        shareEl.dataset.ready = "";
+        shareEl.dataset.searchId = String(searchId);
+        shareEl.hidden = false;
+        return;
+      }
+      shareEl.hidden = true;
+      shareEl.removeAttribute("href");
+      delete shareEl.dataset.searchId;
+    }
+
+    shareEl.addEventListener("click", async (event) => {
+      if (shareEl.dataset.ready === "1") return;
+      event.preventDefault();
+      const searchId = shareEl.dataset.searchId;
+      if (!searchId) return;
+      shareEl.setAttribute("aria-busy", "true");
+      try {
+        const response = await fetch(`/api/answers/${searchId}/share`, { method: "POST" });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.share_path) {
+          errorEl.hidden = false;
+          errorEl.textContent = "That answer could not be shared.";
+          return;
+        }
+        shareEl.dataset.ready = "1";
+        shareEl.href = data.share_path;
+        location.assign(data.share_path);
+      } catch (err) {
+        errorEl.hidden = false;
+        errorEl.textContent = "That answer could not be shared.";
+      } finally {
+        shareEl.removeAttribute("aria-busy");
+      }
+    });
+
+    function applyAnswer(data, { append = false, remember = false } = {}) {
+      years = data.years || [];
+      fromYear = data.from_year || null;
+      places = data.places || 0;
+      hasMore = Boolean(data.has_more);
+      const citations = data.citations || [];
+      if (append) {
+        renderCitations(citations, true);
+        shown += citations.length;
+      } else {
+        const answer = data.answer_mode === "model" ? (data.answer || "") : "";
+        fillAnswer(answerEl, answer, asked, citations);
+        const summaryNote = data.summary_note
+          || (data.answer_mode === "dropped" ? "No summary available for this search." : "");
+        summaryGapEl.textContent = summaryNote;
+        summaryGapEl.hidden = !summaryNote;
+        renderCitations(citations, false);
+        sourcesEl.hidden = citations.length === 0;
+        shown = citations.length;
+        setShareLink(data.share_path, data.search_id);
+        if (remember) {
+          const path = data.share_path || "/";
+          if (location.pathname !== path) history.replaceState(null, "", path);
+        }
+      }
+      paintScope();
+    }
+
+    function setScopeBusy(busy) {
+      scopeEl.querySelectorAll("button").forEach((button) => {
+        button.disabled = busy;
+      });
+      morePlacesEl.disabled = busy;
+    }
+
+    async function runSearch({ reveal = false, append = false } = {}) {
+      const token = ++searchToken;
+      const question = asked;
+      if (!question) return;
+      errorEl.hidden = true;
+      closeChoices();
+      setScopeBusy(true);
+      if (!append) {
+        submitEl.disabled = true;
+        submitEl.textContent = "Searching";
+        citationsEl.replaceChildren();
+        morePlacesEl.hidden = true;
+        sourcesEl.hidden = true;
+        answerEl.replaceChildren();
+        summaryGapEl.hidden = true;
+        summaryGapEl.textContent = "";
+        setShareLink("", null);
+        pendingEl.hidden = false;
+        resultEl.setAttribute("aria-busy", "true");
+      }
+      if (reveal) {
+        headwordEl.textContent = question;
+        scopeEl.hidden = true;
+        resultEl.hidden = false;
+        resultEl.classList.remove("is-open");
+        if (!prefersReducedMotion()) {
+          void resultEl.offsetWidth;
+          resultEl.classList.add("is-open");
+        }
+        resultEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      } else if (!append) {
+        resultEl.setAttribute("aria-busy", "true");
+      }
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            show: scopeShow,
+            time: scopeTime,
+            offset: append ? shown : 0,
+          }),
+        });
+        const data = await response.json();
+        if (token !== searchToken) return;
+        if (!response.ok) {
+          errorEl.hidden = false;
+          errorEl.textContent = typeof data.detail === "string"
+            ? data.detail
+            : "Could not answer that. Try the search again.";
+          return;
+        }
+        applyAnswer(data, { append, remember: !append });
+      } catch (err) {
+        if (token !== searchToken) return;
+        errorEl.hidden = false;
+        errorEl.textContent = "The search request failed. Check the connection and try again.";
+      } finally {
+        if (token === searchToken) {
+          submitEl.disabled = false;
+          submitEl.textContent = "Search";
+          pendingEl.hidden = true;
+          setScopeBusy(false);
+          resultEl.removeAttribute("aria-busy");
+          fitField();
+        }
+      }
+    }
+
+    showPhraseEl.addEventListener("click", () => {
+      if (showPhraseEl.hidden) return;
+      openChoices("show");
+    });
+    timePhraseEl.addEventListener("click", () => {
+      if (timePhraseEl.hidden) return;
+      openChoices("time");
+    });
+    morePlacesEl.addEventListener("click", () => {
+      if (hasMore) runSearch({ append: true });
+    });
+    window.addEventListener("resize", () => {
+      citationsEl.querySelectorAll(".passage").forEach((passage) => fitExcerpt(passage));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeChoices();
+    });
+    document.addEventListener("click", (event) => {
+      if (!scopeEl.contains(event.target)) closeChoices();
+    });
+
+    resultEl.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link || !link.href || !link.href.includes("youtube.com") && !link.href.includes("youtu.be")) return;
+      const source = answerEl.contains(link) ? "summary" : "source";
+      fetch("/api/clicks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: link.href,
+          label: (link.textContent || "").trim().slice(0, 120),
+          source,
+          question: asked,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    });
+
+    for (const link of document.querySelectorAll("#home, .mast-links a[href='/']")) link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      searchToken += 1;
+      questionEl.value = "";
+      asked = "";
+      scopeShow = "all";
+      scopeTime = "all";
+      places = 0;
+      shown = 0;
+      hasMore = false;
+      resultEl.hidden = true;
+      headwordEl.textContent = "";
+      setShareLink("");
+      if (location.pathname !== "/") history.replaceState(null, "", "/");
+      answerEl.replaceChildren();
+      summaryGapEl.hidden = true;
+      summaryGapEl.textContent = "";
+      pendingEl.hidden = true;
+      sourcesEl.hidden = true;
+      citationsEl.replaceChildren();
+      closeChoices();
+      scopeEl.hidden = true;
+      morePlacesEl.hidden = true;
+      errorEl.hidden = true;
+      submitEl.disabled = false;
+      submitEl.textContent = "Search";
+      setScopeBusy(false);
+      fitField();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+
+    questionEl.addEventListener("input", fitField);
+    questionEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        formEl.requestSubmit();
+      }
+    });
+
+    formEl.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = questionEl.value.trim();
+      if (!question) return;
+      asked = question;
+      questionEl.value = "";
+      fitField();
+      runSearch({ reveal: true });
+    });
+
+    fitField();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    let statusTimer = null;
+    function startArchive() {
+      if (statusTimer) return;
+      refreshStatus();
+      statusTimer = setInterval(refreshStatus, 4000);
+    }
+
+    gateEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const code = accessCodeEl.value;
+      const response = await fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      if (!response.ok) {
+        errorEl.hidden = false;
+        errorEl.textContent = "That access code is not right.";
+        accessCodeEl.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      gateEl.hidden = true;
+      formEl.hidden = false;
+      catalogEl.textContent = "Loading the archive…";
+      catalogEl.dataset.ready = "";
+      startArchive();
+      if (legacyShare) loadShared();
+      else questionEl.focus();
+    });
+
+    async function loadShared() {
+      const token = ++searchToken;
+      errorEl.hidden = true;
+      try {
+        const response = await fetch(`/api/answers/${sharedAnswerKey}`);
+        const data = await response.json().catch(() => ({}));
+        if (token !== searchToken) return;
+        if (response.status === 401) return;
+        if (!response.ok) {
+          errorEl.hidden = false;
+          errorEl.textContent = typeof data.detail === "string"
+            ? data.detail
+            : "That shared answer is not available.";
+          return;
+        }
+        asked = data.question || "";
+        scopeShow = data.show || "all";
+        scopeTime = data.time || "all";
+        headwordEl.textContent = asked;
+        scopeEl.hidden = true;
+        resultEl.hidden = false;
+        resultEl.classList.remove("is-open");
+        if (!prefersReducedMotion()) {
+          void resultEl.offsetWidth;
+          resultEl.classList.add("is-open");
+        }
+        applyAnswer(data);
+        resultEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      } catch (err) {
+        if (token !== searchToken) return;
+        errorEl.hidden = false;
+        errorEl.textContent = "That shared answer could not be opened.";
+      }
+    }
+
+    if (publicShare) {
+      loadShared();
+    } else fetch("/api/session")
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.required && !data.ok) {
+          catalogEl.textContent = "Enter the access code to search this archive.";
+          formEl.hidden = true;
+          gateEl.hidden = false;
+          accessCodeEl.focus();
+          return;
+        }
+        startArchive();
+        if (legacyShare) loadShared();
+      })
+      .catch(() => {
+        catalogEl.textContent = "The archive could not be reached.";
+      });
+  </script>
+</body>
+</html>
