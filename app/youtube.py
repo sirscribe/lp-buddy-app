@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import re
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from app.textutil import headline, normalize, parse_clock
 
@@ -18,6 +19,9 @@ _STOP = {
 _MIN_CONTAINMENT = 0.8
 _DURATION_SLACK_SEC = 12 * 60
 _DURATION_RATIO = 0.25
+_FALLBACK_SLACK_SEC = 60
+_UPLOAD_WINDOW_DAYS = 1
+_DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 @dataclass(frozen=True)
@@ -26,6 +30,7 @@ class VideoHit:
     title: str
     owner: str
     duration_sec: int | None
+    uploaded_at: datetime | str | None = None
 
 
 _GUEST_CLAUSE = re.compile(r"\((?:ft|feat)\.?\s+[^)]*\)", re.IGNORECASE)
@@ -82,20 +87,101 @@ def choose_video(show: str, title: str, duration_sec: int, hits: list[VideoHit])
     return best[2] if best else None
 
 
-def choose_by_duration(show: str, duration_sec: int, hits: list[VideoHit]) -> VideoHit | None:
-    """Use a near-identical runtime when Lakepointe retitled the upload."""
-    close: dict[str, VideoHit] = {}
+def _nth_sunday(year: int, month: int, n: int) -> int:
+    first = datetime(year, month, 1)
+    offset = (6 - first.weekday()) % 7
+    return 1 + offset + (n - 1) * 7
+
+
+def _chicago_offset(instant: datetime) -> timedelta:
+    """America/Chicago as a UTC offset, including daylight time."""
+    utc = instant.astimezone(timezone.utc)
+    # 02:00 CST is 08:00 UTC. 02:00 CDT, when the clocks fall back, is 07:00 UTC.
+    start = datetime(utc.year, 3, _nth_sunday(utc.year, 3, 2), 8, tzinfo=timezone.utc)
+    end = datetime(utc.year, 11, _nth_sunday(utc.year, 11, 1), 7, tzinfo=timezone.utc)
+    if start <= utc < end:
+        return timedelta(hours=-5)
+    return timedelta(hours=-6)
+
+
+def _aware(value: datetime | str | None) -> datetime | None:
+    if isinstance(value, datetime):
+        parsed = value
+    elif isinstance(value, str) and value.strip():
+        text = value.strip()
+        if _DATE_ONLY.fullmatch(text):
+            year, month, day = (int(part) for part in text.split("-"))
+            # Noon UTC stays on this calendar date in both CST and CDT.
+            return datetime(year, month, day, 12, tzinfo=timezone.utc)
+        try:
+            parsed = datetime.fromisoformat(text)
+        except ValueError:
+            return None
+    else:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
+def _chicago_day(value: datetime | str | None) -> date | None:
+    parsed = _aware(value)
+    if parsed is None:
+        return None
+    utc = parsed.astimezone(timezone.utc)
+    return (utc + _chicago_offset(utc)).date()
+
+
+def _uploaded_within_window(published_at: datetime | str | None, uploaded_at: datetime | str | None) -> bool:
+    published = _chicago_day(published_at)
+    uploaded = _chicago_day(uploaded_at)
+    if published is None or uploaded is None:
+        return False
+    return abs((uploaded - published).days) <= _UPLOAD_WINDOW_DAYS
+
+
+def _shorter_delta(episode_sec: int, video_sec: int | None) -> int | None:
+    """How much shorter the video is, when it is a message-length cut."""
+    if video_sec is None or video_sec > episode_sec:
+        return None
+    delta = episode_sec - video_sec
+    if delta > _FALLBACK_SLACK_SEC:
+        return None
+    return delta
+
+
+def choose_by_duration(
+    show: str,
+    duration_sec: int,
+    hits: list[VideoHit],
+    published_at: datetime | str | None = None,
+    uploaded_at_for: Callable[[str], datetime | str | None] | None = None,
+) -> VideoHit | None:
+    """Match a retitled upload by Chicago publish day and a shorter cut.
+
+    Search results do not carry an absolute upload time. Pass uploaded_at on
+    the hit, or uploaded_at_for to look one up. The closest length wins.
+    """
+    best: tuple[int, VideoHit] | None = None
+    looked_up: dict[str, datetime | str | None] = {}
     for hit in hits:
         if "lakepointe" not in normalize(hit.owner):
             continue
         if _rejected_title(show, hit.title):
             continue
-        if hit.duration_sec is None or abs(hit.duration_sec - duration_sec) > 20:
+        delta = _shorter_delta(duration_sec, hit.duration_sec)
+        if delta is None:
             continue
-        close[hit.video_id] = hit
-    if len(close) == 1:
-        return next(iter(close.values()))
-    return None
+        uploaded = hit.uploaded_at
+        if uploaded is None and uploaded_at_for is not None:
+            if hit.video_id not in looked_up:
+                looked_up[hit.video_id] = uploaded_at_for(hit.video_id)
+            uploaded = looked_up[hit.video_id]
+        if not _uploaded_within_window(published_at, uploaded):
+            continue
+        if best is None or delta < best[0]:
+            best = (delta, hit)
+    return best[1] if best else None
 
 
 def search_queries(show: str, title: str) -> list[str]:
@@ -188,10 +274,7 @@ def topical_chapters(chapters: list[dict]) -> list[dict]:
     return kept
 
 
-def fetch_video_description(video_id: str, timeout: int = 30) -> str | None:
-    """Return the description, or None when YouTube could not be read."""
-    if not valid_video_id(video_id):
-        return None
+def _player_payload(video_id: str, timeout: int = 30) -> dict | None:
     body = {
         "context": {
             "client": {
@@ -213,10 +296,34 @@ def fetch_video_description(video_id: str, timeout: int = 30) -> str | None:
             payload = json.loads(response.read().decode())
     except Exception:
         return None
+    return payload if isinstance(payload, dict) else None
+
+
+def fetch_video_description(video_id: str, timeout: int = 30) -> str | None:
+    """Return the description, or None when YouTube could not be read."""
+    if not valid_video_id(video_id):
+        return None
+    payload = _player_payload(video_id, timeout)
+    if payload is None:
+        return None
     details = payload.get("videoDetails") or {}
     if not details.get("shortDescription") and details.get("videoId") != video_id:
         return None
     return details.get("shortDescription") or ""
+
+
+def fetch_video_uploaded_at(video_id: str, timeout: int = 30) -> datetime | None:
+    """Absolute upload time. Search hits only say things like '4 hours ago'."""
+    if not valid_video_id(video_id):
+        return None
+    payload = _player_payload(video_id, timeout)
+    if not payload:
+        return None
+    micro = (payload.get("microformat") or {}).get("playerMicroformatRenderer") or {}
+    external = micro.get("externalVideoId")
+    if external and external != video_id:
+        return None
+    return _aware(micro.get("publishDate") or micro.get("uploadDate"))
 
 
 def _walk_renderers(node, found: list[VideoHit]) -> None:

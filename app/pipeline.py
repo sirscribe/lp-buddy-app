@@ -34,6 +34,7 @@ from app.youtube import (
     choose_by_duration,
     choose_video,
     fetch_video_description,
+    fetch_video_uploaded_at,
     looks_like_block,
     parse_chapters,
     search_queries,
@@ -135,7 +136,13 @@ def process_episode(conn: sqlite3.Connection, episode: sqlite3.Row, settings: Se
             duration = int(episode["duration_sec"])
             chosen = choose_video(episode["show"], episode["title"], duration, hits)
             if chosen is None:
-                chosen = choose_by_duration(episode["show"], duration, hits)
+                chosen = choose_by_duration(
+                    episode["show"],
+                    duration,
+                    hits,
+                    episode["published_at"],
+                    fetch_video_uploaded_at,
+                )
             if chosen is not None:
                 break
         if chosen is None:

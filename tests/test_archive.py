@@ -56,8 +56,11 @@ from app.youtube import (
     VideoHit,
     choose_by_duration,
     choose_video,
+    comparable_headline,
+    containment,
     parse_chapters,
     published_within_days,
+    tokens,
     topical_chapters,
 )
 
@@ -219,15 +222,92 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(chosen.video_id, "right")
 
     def test_duration_fallback_for_retitled_upload(self):
+        central = timezone(timedelta(hours=-5))
+        published = datetime(2026, 8, 31, 15, 0, tzinfo=central)
+        uploaded = published - timedelta(minutes=8)
         hits = [
-            VideoHit("rewritten", "What Most Christians Get WRONG About Their Salvation | Live Free", "Lakepointe Church", 4980),
-            VideoHit("worship", "Can a Christian LOSE Their Salvation? | Full Worship Experience", "Lakepointe Church", 4980),
-            VideoHit("other", "Another episode | Live Free", "Lakepointe Church", 5200),
+            VideoHit("rewritten", "What Most Christians Get WRONG About Their Salvation | Live Free", "Lakepointe Church", 4940, uploaded),
+            VideoHit("worship", "Can a Christian LOSE Their Salvation? | Full Worship Experience", "Lakepointe Church", 4979, uploaded),
+            VideoHit("other", "Another episode | Live Free", "Lakepointe Church", 5200, uploaded),
         ]
-        chosen = choose_by_duration("live_free", 4979, hits)
+        chosen = choose_by_duration("live_free", 4979, hits, published)
         self.assertEqual(chosen.video_id, "rewritten")
-        ambiguous = hits + [VideoHit("also", "A second cut | Live Free", "Lakepointe Church", 4975)]
-        self.assertIsNone(choose_by_duration("live_free", 4979, ambiguous))
+        closer = hits + [VideoHit("also", "A second cut | Live Free", "Lakepointe Church", 4975, uploaded)]
+        self.assertEqual(choose_by_duration("live_free", 4979, closer, published).video_id, "also")
+
+    def test_retitled_sermon_matches_a_shorter_upload_from_the_same_weekend(self):
+        # Dec 6 2026, 1:40 PM CT. The message upload shares no headline words.
+        central = timezone(timedelta(hours=-6))
+        published = datetime(2026, 12, 6, 13, 40, tzinfo=central)
+        uploaded = datetime(2026, 12, 6, 13, 37, tzinfo=central)
+        sermon = "When Faith Feels Quiet | Anchored"
+        video_title = "The Spiritual Battle Behind the Christmas Story | Pastor Josh Howerton"
+        video = VideoHit("o8L4qihzSl4", video_title, "Lakepointe Church", 2340, uploaded)
+        self.assertEqual(
+            containment(tokens(comparable_headline(sermon)), tokens(comparable_headline(video_title))),
+            0,
+        )
+        self.assertIsNone(choose_video("sermon", sermon, 2384, [video]))
+        self.assertEqual(choose_by_duration("sermon", 2384, [video], published).video_id, "o8L4qihzSl4")
+        from_player = VideoHit(
+            "o8L4qihzSl4",
+            video_title,
+            "Lakepointe Church",
+            2340,
+            "2026-12-06T11:37:43-08:00",
+        )
+        self.assertEqual(choose_by_duration("sermon", 2384, [from_player], published).video_id, "o8L4qihzSl4")
+
+        late = VideoHit("o8L4qihzSl4", video_title, "Lakepointe Church", 2340, uploaded + timedelta(days=3))
+        self.assertIsNone(choose_by_duration("sermon", 2384, [late], published))
+
+        full_worship = VideoHit(
+            "worship",
+            "Sunday Morning | Full Worship Experience",
+            "Lakepointe Church",
+            4000,
+            uploaded,
+        )
+        long_cut = VideoHit("long", "Sunday Morning Gathering", "Lakepointe Church", 4000, uploaded)
+        self.assertIsNone(choose_by_duration("sermon", 2384, [full_worship], published))
+        self.assertIsNone(choose_by_duration("sermon", 2384, [long_cut], published))
+
+        # 2324s is 60s shorter, so it qualifies, and 2340s is closer.
+        farther = VideoHit("farther", "Another cut of the morning", "Lakepointe Church", 2324, uploaded)
+        longer = VideoHit("longer", "Another cut of the morning", "Lakepointe Church", 2390, uploaded)
+        self.assertEqual(choose_by_duration("sermon", 2384, [farther], published).video_id, "farther")
+        self.assertIsNone(choose_by_duration("sermon", 2384, [longer], published))
+        self.assertEqual(
+            choose_by_duration("sermon", 2384, [farther, longer, video], published).video_id,
+            "o8L4qihzSl4",
+        )
+
+        # 11:30 PM CT on Dec 4 is Dec 5 in UTC (one UTC day away) but two Chicago days away.
+        off_by_two = VideoHit(
+            "off",
+            "Another cut of the morning",
+            "Lakepointe Church",
+            2340,
+            datetime(2026, 12, 4, 23, 30, tzinfo=central),
+        )
+        self.assertIsNone(choose_by_duration("sermon", 2384, [off_by_two], published))
+        # 12:30 AM CT on Dec 5 is the previous Chicago day, more than 24 hours earlier.
+        previous_day = VideoHit(
+            "previous",
+            "Another cut of the morning",
+            "Lakepointe Church",
+            2340,
+            datetime(2026, 12, 5, 0, 30, tzinfo=central),
+        )
+        self.assertEqual(choose_by_duration("sermon", 2384, [previous_day], published).video_id, "previous")
+
+        bare = VideoHit("o8L4qihzSl4", video_title, "Lakepointe Church", 2340)
+
+        def lookup(video_id):
+            self.assertEqual(video_id, "o8L4qihzSl4")
+            return uploaded
+
+        self.assertEqual(choose_by_duration("sermon", 2384, [bare], published, lookup).video_id, "o8L4qihzSl4")
 
     def test_speaker_mapping_and_relabel_without_retranscribe(self):
         utterances = [
